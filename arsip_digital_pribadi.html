@@ -1,1408 +1,394 @@
 <!DOCTYPE html>
-<html lang="id" class="light">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arsip Pribadi — Ruang Simpan Digital</title>
-  
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            notion: {
-              bg: '#FFFFFF',
-              sidebar: '#F7F7F5',
-              hover: '#EFEFED',
-              border: '#E9E9E7',
-              text: '#37352F',
-              muted: '#787774',
-              darkBg: '#191919',
-              darkSidebar: '#202020',
-              darkHover: '#2C2C2C',
-              darkBorder: '#2F2F2F',
-              darkText: '#FFFFFFCF',
-              darkMuted: '#9B9A97',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
+  <title>Azkia Space — Arsip Pribadi</title>
   <style>
-    /* Custom scrollbar ala Notion */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    :root {
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg-color: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --sidebar-bg: rgba(255, 255, 255, 0.92);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: rgba(148, 163, 184, 0.25);
+      --bg-image: none;
+      --bg-blur: 0px;
+      --card-opacity: 0.88;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
     }
-    ::-webkit-scrollbar-track {
-      background: transparent;
+
+    body.dark {
+      --bg-color: #0b1120;
+      --card-bg: rgba(30, 41, 59, 0.85);
+      --sidebar-bg: rgba(15, 23, 42, 0.9);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.16);
+      --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.35);
     }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(155, 154, 151, 0.35);
-      border-radius: 9999px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(155, 154, 151, 0.6);
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-    .line-clamp-2 {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+
+    /* Layer Wallpaper / Background */
+    #wallpaper-layer {
+      position: fixed;
+      inset: -20px;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      filter: blur(var(--bg-blur));
+      z-index: -2;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+
+    #wallpaper-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-color);
+      opacity: 0.35;
+      z-index: -1;
+      pointer-events: none;
+      display: none;
+    }
+
+    body.has-wallpaper #wallpaper-overlay {
+      display: block;
+    }
+
+    /* Sidebar */
+    aside {
+      width: 270px;
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-right: 1px solid var(--border-color);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 8px 20px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 8px 10px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .add-folder-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .add-folder-btn:hover {
+      background: rgba(125, 125, 125, 0.12);
+    }
+
+    .folder-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: calc(100vh - 300px);
+      overflow-y: auto;
+    }
+
+    .folder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text-main);
+      transition: background 0.15s ease;
+    }
+
+    .folder-item:hover {
+      background: rgba(125, 125, 125, 0.1);
+    }
+
+    .folder-item.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .folder-item.active .folder-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .folder-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
       overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .line-clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
+
+    .folder-count {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(125, 125, 125, 0.12);
+      color: var(--text-muted);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .storage-box {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(125, 125, 125, 0.08);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .storage-bar {
+      height: 5px;
+      background: rgba(125, 125, 125, 0.2);
+      border-radius: 99px;
       overflow: hidden;
-    }
-  </style>
-</head>
-<body class="bg-notion-bg text-notion-text dark:bg-notion-darkBg dark:text-notion-darkText antialiased selection:bg-amber-200/60 dark:selection:bg-amber-500/30 transition-colors duration-200">
-
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Main App Wrapper -->
-  <div class="flex h-screen overflow-hidden">
-
-    <!-- Mobile Sidebar Backdrop -->
-    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden backdrop-blur-xs transition-opacity"></div>
-
-    <!-- Sidebar -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-notion-sidebar dark:bg-notion-darkSidebar border-r border-notion-border dark:border-notion-darkBorder flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
-      
-      <!-- Top Sidebar Section -->
-      <div class="flex flex-col flex-1 overflow-y-auto p-3.5">
-        <!-- Workspace Header -->
-        <div class="flex items-center justify-between px-2 py-2 mb-3">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-7 h-7 rounded-lg bg-stone-800 dark:bg-stone-200 text-white dark:text-stone-900 flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
-              A
-            </div>
-            <div class="truncate">
-              <h1 class="font-semibold text-sm tracking-tight truncate">Arsip Pribadi</h1>
-              <p class="text-[11px] text-notion-muted dark:text-notion-darkMuted truncate">Katalog Digital & PDF</p>
-            </div>
-          </div>
-          <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg hover:bg-notion-hover dark:hover:bg-notion-darkHover text-notion-muted">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <!-- Quick Add Button -->
-        <button onclick="openItemModal()" class="w-full mb-4 flex items-center justify-center gap-2 bg-stone-900 hover:bg-stone-800 dark:bg-stone-100 dark:hover:bg-white text-white dark:text-stone-900 font-medium text-sm py-2 px-3 rounded-xl shadow-xs transition-all cursor-pointer">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>Tambah Arsip Baru</span>
-        </button>
-
-        <!-- Smart Views -->
-        <div class="mb-5">
-          <div class="px-2 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
-            Tampilan Utama
-          </div>
-          <nav class="space-y-0.5" id="smart-views-nav">
-            <button onclick="selectFilter('all')" data-filter="all" class="nav-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors">
-              <span class="flex items-center gap-2.5">
-                <i data-lucide="layers" class="w-4 h-4 text-stone-500"></i>
-                <span>Semua Arsip</span>
-              </span>
-              <span id="count-all" class="text-xs text-notion-muted dark:text-notion-darkMuted">0</span>
-            </button>
-            <button onclick="selectFilter('favorites')" data-filter="favorites" class="nav-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors">
-              <span class="flex items-center gap-2.5">
-                <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
-                <span>Difavoritkan</span>
-              </span>
-              <span id="count-favorites" class="text-xs text-notion-muted dark:text-notion-darkMuted">0</span>
-            </button>
-          </nav>
-        </div>
-
-        <!-- Categories / Folders -->
-        <div class="flex-1">
-          <div class="flex items-center justify-between px-2 mb-1.5">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
-              Folder & Kategori
-            </span>
-            <button onclick="openCategoryModal()" title="Tambah Kategori Baru" class="p-1 rounded-md hover:bg-notion-hover dark:hover:bg-notion-darkHover text-notion-muted hover:text-notion-text dark:hover:text-notion-darkText transition-colors">
-              <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-          <nav id="categories-nav" class="space-y-0.5">
-            <!-- Populated by JS -->
-          </nav>
-        </div>
-      </div>
-
-      <!-- Bottom Sidebar Section: Backup & Theme -->
-      <div class="p-3.5 border-t border-notion-border dark:border-notion-darkBorder space-y-2 bg-notion-sidebar dark:bg-notion-darkSidebar">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted px-1">
-          Sinkronisasi & Cadangan
-        </div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="exportBackup()" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-notion-border dark:border-notion-darkBorder bg-white dark:bg-notion-darkBg hover:bg-notion-hover dark:hover:bg-notion-darkHover transition-colors cursor-pointer" title="Unduh semua data arsip dalam format JSON">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Export JSON</span>
-          </button>
-          <label class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-notion-border dark:border-notion-darkBorder bg-white dark:bg-notion-darkBg hover:bg-notion-hover dark:hover:bg-notion-darkHover transition-colors cursor-pointer" title="Pulihkan data dari file JSON">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            <span>Import JSON</span>
-            <input type="file" id="import-file-input" accept=".json" onchange="importBackup(event)" class="hidden" />
-          </label>
-        </div>
-
-        <div class="pt-1 flex items-center justify-between">
-          <button onclick="toggleTheme()" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-notion-muted dark:text-notion-darkMuted hover:bg-notion-hover dark:hover:bg-notion-darkHover hover:text-notion-text dark:hover:text-notion-darkText transition-colors cursor-pointer">
-            <i id="theme-icon" data-lucide="moon" class="w-3.5 h-3.5"></i>
-            <span id="theme-label">Mode Gelap</span>
-          </button>
-          <button onclick="openHelpModal()" class="p-1.5 rounded-lg text-notion-muted hover:bg-notion-hover dark:hover:bg-notion-darkHover transition-colors" title="Panduan Penggunaan">
-            <i data-lucide="help-circle" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Content Area -->
-    <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
-      
-      <!-- Top Header / Search & Controls -->
-      <header class="border-b border-notion-border dark:border-notion-darkBorder px-4 sm:px-8 py-3.5 flex flex-col gap-3 bg-notion-bg/80 dark:bg-notion-darkBg/80 backdrop-blur-md z-10">
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 -ml-2 rounded-lg hover:bg-notion-hover dark:hover:bg-notion-darkHover text-notion-text dark:text-notion-darkText">
-              <i data-lucide="menu" class="w-5 h-5"></i>
-            </button>
-            <div class="flex items-center gap-2 truncate">
-              <span id="current-view-icon" class="text-xl">📚</span>
-              <h2 id="current-view-title" class="text-lg sm:text-xl font-bold tracking-tight truncate">Semua Arsip</h2>
-              <span id="current-view-badge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-notion-sidebar dark:bg-notion-darkSidebar text-notion-muted dark:text-notion-darkMuted border border-notion-border dark:border-notion-darkBorder">
-                0 item
-              </span>
-            </div>
-          </div>
-
-          <!-- Search Input -->
-          <div class="relative w-full max-w-xs sm:max-w-sm">
-            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-notion-muted dark:text-notion-darkMuted pointer-events-none"></i>
-            <input 
-              type="text" 
-              id="search-input" 
-              oninput="handleSearch(this.value)"
-              placeholder="Cari judul, tag, atau catatan..." 
-              class="w-full pl-9 pr-8 py-1.5 text-sm rounded-xl bg-notion-sidebar dark:bg-notion-darkSidebar border border-notion-border dark:border-notion-darkBorder focus:outline-none focus:ring-2 focus:ring-stone-400/50 dark:focus:ring-stone-600 transition-all"
-            />
-            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-notion-muted hover:text-notion-text">
-              <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Filter Pills & Sort Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <!-- Type Filter Pills -->
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar" id="type-filters">
-            <button onclick="setTypeFilter('all')" data-type="all" class="type-pill px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer">
-              Semua Tipe
-            </button>
-            <button onclick="setTypeFilter('pdf')" data-type="pdf" class="type-pill px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-1">
-              <span>📄</span> PDF / Drive
-            </button>
-            <button onclick="setTypeFilter('link')" data-type="link" class="type-pill px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-1">
-              <span>🔗</span> Link / Artikel
-            </button>
-            <button onclick="setTypeFilter('note')" data-type="note" class="type-pill px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-1">
-              <span>📝</span> Catatan
-            </button>
-            <button onclick="setTypeFilter('media')" data-type="media" class="type-pill px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-1">
-              <span>🖼️</span> Gambar / Media
-            </button>
-            <button onclick="setTypeFilter('doc')" data-type="doc" class="type-pill px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-1">
-              <span>📁</span> Dokumen Lain
-            </button>
-          </div>
-
-          <!-- Sort & View Toggle -->
-          <div class="flex items-center gap-2 ml-auto">
-            <div class="flex items-center gap-1.5 text-xs text-notion-muted dark:text-notion-darkMuted">
-              <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
-              <select id="sort-select" onchange="handleSort(this.value)" class="bg-transparent font-medium text-notion-text dark:text-notion-darkText focus:outline-none cursor-pointer">
-                <option value="newest" class="dark:bg-notion-darkSidebar">Terbaru</option>
-                <option value="oldest" class="dark:bg-notion-darkSidebar">Terlama</option>
-                <option value="title" class="dark:bg-notion-darkSidebar">Judul (A - Z)</option>
-                <option value="favorites" class="dark:bg-notion-darkSidebar">Favorit Dulu</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <!-- Archive Grid Container -->
-      <div class="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
-        <div id="archive-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          <!-- Cards rendered via JS -->
-        </div>
-
-        <!-- Empty State -->
-        <div id="empty-state" class="hidden flex-col items-center justify-center text-center py-20 px-4">
-          <div class="w-14 h-14 rounded-2xl bg-notion-sidebar dark:bg-notion-darkSidebar border border-notion-border dark:border-notion-darkBorder flex items-center justify-center text-2xl mb-4">
-            🗂️
-          </div>
-          <h3 class="text-base font-semibold mb-1">Belum ada arsip di sini</h3>
-          <p class="text-sm text-notion-muted dark:text-notion-darkMuted max-w-md mb-5">
-            Simpan PDF kuliah, tautan artikel penting, catatan ringkas, atau dokumen favoritmu agar mudah ditemukan kapan saja.
-          </p>
-          <button onclick="openItemModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Tambah Item Pertama</span>
-          </button>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: ADD / EDIT ARCHIVE ITEM                                      -->
-  <!-- ===================================================================== -->
-  <div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-    <div class="bg-white dark:bg-notion-darkSidebar border border-notion-border dark:border-notion-darkBorder rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      
-      <!-- Modal Header -->
-      <div class="px-6 py-4 border-b border-notion-border dark:border-notion-darkBorder flex items-center justify-between">
-        <h3 id="item-modal-title" class="font-semibold text-base">Tambah Arsip Baru</h3>
-        <button onclick="closeItemModal()" class="p-1.5 rounded-lg hover:bg-notion-hover dark:hover:bg-notion-darkHover text-notion-muted">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <!-- Modal Form -->
-      <form id="item-form" onsubmit="saveItem(event)" class="p-6 overflow-y-auto space-y-4">
-        <input type="hidden" id="item-id" />
-
-        <!-- Title & Favorite -->
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-1.5">
-            Judul Arsip <span class="text-rose-500">*</span>
-          </label>
-          <div class="flex gap-2">
-            <input 
-              type="text" 
-              id="item-title" 
-              required 
-              placeholder="Contoh: Modul Kalkulus Lanjut Bab 3 — Integral Lipat" 
-              class="flex-1 px-3.5 py-2 text-sm rounded-xl bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder focus:outline-none focus:ring-2 focus:ring-stone-400"
-            />
-            <button type="button" id="form-fav-btn" onclick="toggleFormFavorite()" title="Tandai Favorit" class="px-3 py-2 rounded-xl border border-notion-border dark:border-notion-darkBorder bg-notion-sidebar dark:bg-notion-darkBg hover:bg-notion-hover dark:hover:bg-notion-darkHover transition-colors cursor-pointer">
-              <i id="form-fav-icon" data-lucide="star" class="w-4 h-4 text-notion-muted"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Type & Category Row -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-1.5">
-              Tipe Arsip
-            </label>
-            <select id="item-type" onchange="handleTypeChange(this.value)" class="w-full px-3 py-2 text-sm rounded-xl bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder focus:outline-none focus:ring-2 focus:ring-stone-400">
-              <option value="pdf">📄 PDF (Google Drive / URL)</option>
-              <option value="link">🔗 Link / Artikel Web</option>
-              <option value="note">📝 Catatan / Teks</option>
-              <option value="media">🖼️ Gambar / Media</option>
-              <option value="doc">📁 Dokumen / Lainnya</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-1.5">
-              Kategori / Folder
-            </label>
-            <select id="item-category" class="w-full px-3 py-2 text-sm rounded-xl bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder focus:outline-none focus:ring-2 focus:ring-stone-400">
-              <!-- Populated by JS -->
-            </select>
-          </div>
-        </div>
-
-        <!-- URL Input -->
-        <div id="url-field-group">
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="block text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
-              Tautan / Link (Google Drive, PDF, Web, Gambar)
-            </label>
-            <span class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">✨ Auto-embed Google Drive</span>
-          </div>
-          <input 
-            type="url" 
-            id="item-url" 
-            placeholder="https://drive.google.com/file/d/.../view" 
-            class="w-full px-3.5 py-2 text-sm rounded-xl bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder focus:outline-none focus:ring-2 focus:ring-stone-400"
-          />
-          <p class="text-[11px] text-notion-muted dark:text-notion-darkMuted mt-1">
-            Tips: Untuk PDF dari Google Drive, pastikan akses link diatur ke <b>"Siapa saja yang memiliki link"</b> agar pratinjau langsung muncul.
-          </p>
-        </div>
-
-        <!-- Notes / Description -->
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-1.5">
-            Catatan / Ringkasan Isi
-          </label>
-          <textarea 
-            id="item-notes" 
-            rows="4" 
-            placeholder="Tulis ringkasan materi, poin penting, atau isi catatan lengkap di sini..." 
-            class="w-full px-3.5 py-2 text-sm rounded-xl bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder focus:outline-none focus:ring-2 focus:ring-stone-400 resize-y"
-          ></textarea>
-        </div>
-
-        <!-- Tags -->
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-1.5">
-            Tag / Kata Kunci (pisahkan dengan koma)
-          </label>
-          <input 
-            type="text" 
-            id="item-tags" 
-            placeholder="semester 3, uts, rumus, penting" 
-            class="w-full px-3.5 py-2 text-sm rounded-xl bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder focus:outline-none focus:ring-2 focus:ring-stone-400"
-          />
-        </div>
-
-        <!-- Submit Footer -->
-        <div class="pt-3 border-t border-notion-border dark:border-notion-darkBorder flex items-center justify-end gap-2">
-          <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-xl text-sm font-medium hover:bg-notion-hover dark:hover:bg-notion-darkHover transition-colors cursor-pointer">
-            Batal
-          </button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-medium bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:opacity-90 transition-opacity cursor-pointer">
-            Simpan Arsip
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: BUILT-IN PREVIEW READER                                      -->
-  <!-- ===================================================================== -->
-  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-black/60 backdrop-blur-xs">
-    <div class="bg-white dark:bg-notion-darkSidebar border border-notion-border dark:border-notion-darkBorder rounded-2xl w-full max-w-5xl h-[92vh] shadow-2xl flex flex-col overflow-hidden">
-      
-      <!-- Preview Top Bar -->
-      <div class="px-4 sm:px-6 py-3.5 border-b border-notion-border dark:border-notion-darkBorder flex items-center justify-between gap-3 bg-notion-sidebar/60 dark:bg-notion-darkBg/60">
-        <div class="flex items-center gap-3 min-w-0">
-          <span id="preview-type-icon" class="text-xl shrink-0">📄</span>
-          <div class="min-w-0">
-            <h3 id="preview-title" class="font-semibold text-sm sm:text-base truncate">Judul Dokumen</h3>
-            <div class="flex items-center gap-2 text-xs text-notion-muted dark:text-notion-darkMuted truncate">
-              <span id="preview-category">Kategori</span>
-              <span>•</span>
-              <span id="preview-date">Tanggal</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="preview-fav-btn" onclick="togglePreviewFavorite()" class="p-2 rounded-xl hover:bg-notion-hover dark:hover:bg-notion-darkHover transition-colors cursor-pointer" title="Favorit">
-            <i id="preview-fav-icon" data-lucide="star" class="w-4 h-4"></i>
-          </button>
-          <button onclick="editFromPreview()" class="p-2 rounded-xl hover:bg-notion-hover dark:hover:bg-notion-darkHover text-notion-muted hover:text-notion-text dark:hover:text-notion-darkText transition-colors cursor-pointer" title="Edit Arsip">
-            <i data-lucide="pencil" class="w-4 h-4"></i>
-          </button>
-          <a id="preview-external-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:opacity-90 transition-opacity">
-            <span>Buka Tab Baru</span>
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </a>
-          <button onclick="closePreviewModal()" class="p-2 rounded-xl hover:bg-notion-hover dark:hover:bg-notion-darkHover text-notion-muted ml-1 cursor-pointer" title="Tutup">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Preview Body: Split or Full -->
-      <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-        
-        <!-- Main Embed / Visual Area -->
-        <div id="preview-stage" class="flex-1 bg-stone-100 dark:bg-stone-950 flex items-center justify-center overflow-auto relative">
-          <!-- Dynamic content injected here -->
-        </div>
-
-        <!-- Side Metadata & Notes Panel -->
-        <div id="preview-meta-panel" class="w-full lg:w-80 border-t lg:border-t-0 lg:border-l border-notion-border dark:border-notion-darkBorder p-5 overflow-y-auto bg-white dark:bg-notion-darkSidebar flex flex-col justify-between gap-6">
-          <div class="space-y-4">
-            <div>
-              <h4 class="text-[11px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-1.5">
-                Catatan & Ringkasan
-              </h4>
-              <div id="preview-notes" class="text-sm leading-relaxed whitespace-pre-wrap text-notion-text dark:text-notion-darkText">
-                Tidak ada catatan.
-              </div>
-            </div>
-
-            <div id="preview-tags-section">
-              <h4 class="text-[11px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-2">
-                Tag
-              </h4>
-              <div id="preview-tags" class="flex flex-wrap gap-1.5"></div>
-            </div>
-
-            <div id="preview-url-section">
-              <h4 class="text-[11px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-1.5">
-                Tautan Sumber
-              </h4>
-              <div class="flex items-center gap-1.5">
-                <input id="preview-raw-url" type="text" readonly class="flex-1 text-xs px-2.5 py-1.5 rounded-lg bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder text-notion-muted truncate" />
-                <button onclick="copyPreviewUrl()" class="p-1.5 rounded-lg border border-notion-border dark:border-notion-darkBorder hover:bg-notion-hover dark:hover:bg-notion-darkHover text-notion-muted cursor-pointer" title="Salin Link">
-                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-4 border-t border-notion-border dark:border-notion-darkBorder flex items-center justify-between">
-            <button onclick="deleteFromPreview()" class="inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 hover:text-rose-700 dark:text-rose-400 cursor-pointer">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              <span>Hapus Arsip Ini</span>
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: ADD CUSTOM CATEGORY                                          -->
-  <!-- ===================================================================== -->
-  <div id="category-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-    <div class="bg-white dark:bg-notion-darkSidebar border border-notion-border dark:border-notion-darkBorder rounded-2xl w-full max-w-sm shadow-xl overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-notion-border dark:border-notion-darkBorder flex items-center justify-between">
-        <h3 class="font-semibold text-sm">Tambah Kategori Baru</h3>
-        <button onclick="closeCategoryModal()" class="p-1 rounded-lg hover:bg-notion-hover dark:hover:bg-notion-darkHover text-notion-muted">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <form onsubmit="addCustomCategory(event)" class="p-5 space-y-4">
-        <div class="flex gap-2.5">
-          <div class="w-20">
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-notion-muted mb-1">Ikon</label>
-            <input type="text" id="cat-emoji" value="📂" maxlength="4" class="w-full text-center px-2 py-2 text-base rounded-xl bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder" />
-          </div>
-          <div class="flex-1">
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-notion-muted mb-1">Nama Folder</label>
-            <input type="text" id="cat-name" required placeholder="Misal: Riset & Skripsi" class="w-full px-3 py-2 text-sm rounded-xl bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder focus:outline-none focus:ring-2 focus:ring-stone-400" />
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeCategoryModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-medium hover:bg-notion-hover dark:hover:bg-notion-darkHover">Batal</button>
-          <button type="submit" class="px-4 py-1.5 rounded-xl text-xs font-medium bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900">Buat Folder</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 4: HELP / DEPLOYMENT GUIDE                                      -->
-  <!-- ===================================================================== -->
-  <div id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-    <div class="bg-white dark:bg-notion-darkSidebar border border-notion-border dark:border-notion-darkBorder rounded-2xl w-full max-w-lg shadow-xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-notion-border dark:border-notion-darkBorder flex items-center justify-between">
-        <h3 class="font-semibold text-base">💡 Panduan Arsip & Cara Sinkronisasi</h3>
-        <button onclick="closeHelpModal()" class="p-1.5 rounded-lg hover:bg-notion-hover dark:hover:bg-notion-darkHover text-notion-muted">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div class="p-6 space-y-4 text-sm leading-relaxed text-notion-text dark:text-notion-darkText overflow-y-auto max-h-[75vh]">
-        <div class="p-3.5 rounded-xl bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder space-y-1.5">
-          <h4 class="font-semibold">1. Cara Menyimpan PDF Tanpa Batas Kuota</h4>
-          <p class="text-xs text-notion-muted dark:text-notion-darkMuted">
-            Unggah file PDF-mu ke <b>Google Drive</b>, klik Bagikan (Share) → ubah akses menjadi <b>"Siapa saja yang memiliki link"</b>, lalu salin link-nya ke aplikasi ini. Sistem otomatis mengubahnya menjadi tampilan pembaca PDF bawaan!
-          </p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder space-y-1.5">
-          <h4 class="font-semibold">2. Pindah Data Antar Laptop & HP</h4>
-          <p class="text-xs text-notion-muted dark:text-notion-darkMuted">
-            Semua data tersimpan otomatis di browser perangkatmu. Gunakan tombol <b>Export JSON</b> di pojok kiri bawah untuk menyimpan file cadangan, lalu <b>Import JSON</b> saat membuka web ini di HP atau perangkat lain.
-          </p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder space-y-1.5">
-          <h4 class="font-semibold">3. Cara Online-kan Gratis di Vercel</h4>
-          <p class="text-xs text-notion-muted dark:text-notion-darkMuted">
-            Simpan file ini dengan nama <code>index.html</code> di dalam satu folder, lalu unggah ke <b>Vercel</b> atau <b>Netlify</b>. Dalam beberapa detik kamu akan mendapat alamat website pribadimu sendiri secara gratis.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- APPLICATION JAVASCRIPT                                                -->
-  <!-- ===================================================================== -->
-  <script>
-    // --- STORAGE KEYS ---
-    const STORAGE_KEY_ITEMS = 'arsip_pribadi_items_v1';
-    const STORAGE_KEY_CATS = 'arsip_pribadi_cats_v1';
-    const STORAGE_KEY_THEME = 'arsip_pribadi_theme_v1';
-
-    // --- DEFAULT STARTER CATEGORIES ---
-    const DEFAULT_CATEGORIES = [
-      { id: 'cat-matematika', name: 'Kuliah Matematika', emoji: '📐' },
-      { id: 'cat-organisasi', name: 'Organisasi & Kepanitiaan', emoji: '🤝' },
-      { id: 'cat-bacaan', name: 'Bacaan & Novel', emoji: '📖' },
-      { id: 'cat-referensi', name: 'Catatan & Referensi', emoji: '🗂️' }
-    ];
-
-    // --- SAMPLE INITIAL ITEMS ---
-    const SAMPLE_ITEMS = [
-      {
-        id: 'sample-1',
-        title: 'Panduan Singkat Penggunaan Arsip Pribadi',
-        categoryId: 'cat-referensi',
-        type: 'note',
-        url: '',
-        notes: 'Selamat datang di ruang arsip pribadimu!\n\nKamu bisa menyimpan:\n1. File PDF dari Google Drive (otomatis bisa dibaca langsung di dalam web ini).\n2. Tautan artikel, jurnal, atau video referensi.\n3. Catatan kuliah maupun ide tulisan.\n4. Gambar, poster, atau infografis penting.\n\nGunakan fitur Export JSON di sidebar kiri bawah secara berkala untuk mencadangkan seluruh daftar arsipmu.',
-        tags: ['panduan', 'penting', 'tips'],
-        favorite: true,
-        createdAt: new Date().toISOString()
-      },
-      {
-        id: 'sample-2',
-        title: 'Diktat Pengantar Analisis Real & Kalkulus',
-        categoryId: 'cat-matematika',
-        type: 'pdf',
-        url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-        notes: 'Ringkasan teorema limit barisan, kekonvergenan deret, dan pembuktian epsilon-delta untuk persiapan ujian tengah semester.',
-        tags: ['analisis real', 'kalkulus', 'semester 3', 'pdf'],
-        favorite: true,
-        createdAt: new Date(Date.now() - 86400000 * 2).toISOString()
-      },
-      {
-        id: 'sample-3',
-        title: 'Template Proposal & TOR Kegiatan Kampus',
-        categoryId: 'cat-organisasi',
-        type: 'doc',
-        url: 'https://docs.google.com',
-        notes: 'Format standar penyusunan Term of Reference (TOR), susunan panitia, dan rancangan anggaran biaya untuk program kerja himpunan.',
-        tags: ['proposal', 'proker', 'administrasi'],
-        favorite: false,
-        createdAt: new Date(Date.now() - 86400000 * 5).toISOString()
-      },
-      {
-        id: 'sample-4',
-        title: 'Filosofi Teras — Catatan Kutipan Favorit',
-        categoryId: 'cat-bacaan',
-        type: 'note',
-        url: '',
-        notes: '"Dikotomi Kendali: Ada hal-hal yang berada di bawah kendali kita (pikiran, tindakan, respons kita sendiri), dan ada hal-hal yang tidak berada di bawah kendali kita (cuaca, opini orang lain, masa lalu). Fokuslah hanya pada apa yang bisa kita kendalikan."',
-        tags: ['stoikisme', 'buku', 'kutipan'],
-        favorite: false,
-        createdAt: new Date(Date.now() - 86400000 * 8).toISOString()
-      }
-    ];
-
-    // --- APP STATE ---
-    let items = [];
-    let categories = [];
-    let activeFilter = 'all'; // 'all', 'favorites', or categoryId
-    let activeType = 'all';
-    let searchQuery = '';
-    let sortBy = 'newest';
-    let formFavoriteState = false;
-    let currentPreviewId = null;
-
-    // --- TYPE METADATA CONFIG ---
-    const TYPE_CONFIG = {
-      pdf:   { label: 'PDF / Drive', emoji: '📄', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60' },
-      link:  { label: 'Link / Web', emoji: '🔗', badgeClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60' },
-      note:  { label: 'Catatan', emoji: '📝', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60' },
-      media: { label: 'Gambar / Media', emoji: '🖼️', badgeClass: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800/60' },
-      doc:   { label: 'Dokumen', emoji: '📁', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60' }
-    };
-
-    // --- INITIALIZATION ---
-    function init() {
-      loadTheme();
-      loadData();
-      renderSidebar();
-      renderArchive();
-      lucide.createIcons();
+      margin-top: 6px;
     }
 
-    function loadTheme() {
-      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
-      document.documentElement.classList.toggle('dark', isDark);
-      updateThemeUI(isDark);
+    .storage-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.3s ease;
     }
 
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
-      updateThemeUI(isDark);
+    .backup-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
     }
 
-    function updateThemeUI(isDark) {
-      const icon = document.getElementById('theme-icon');
-      const label = document.getElementById('theme-label');
-      if (icon && label) {
-        icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-        label.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
-        lucide.createIcons();
-      }
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 28px 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
     }
 
-    function loadData() {
-      try {
-        const savedCats = localStorage.getItem(STORAGE_KEY_CATS);
-        categories = savedCats ? JSON.parse(savedCats) : [...DEFAULT_CATEGORIES];
-
-        const savedItems = localStorage.getItem(STORAGE_KEY_ITEMS);
-        if (savedItems) {
-          items = JSON.parse(savedItems);
-        } else {
-          items = [...SAMPLE_ITEMS];
-          persistData();
-        }
-      } catch (err) {
-        console.error('Gagal memuat data:', err);
-        categories = [...DEFAULT_CATEGORIES];
-        items = [...SAMPLE_ITEMS];
-      }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
     }
 
-    function persistData() {
-      localStorage.setItem(STORAGE_KEY_CATS, JSON.stringify(categories));
-      localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    // --- GOOGLE DRIVE & URL SMART CONVERTER ---
-    function convertToEmbedUrl(rawUrl, type) {
-      if (!rawUrl) return null;
-      const url = rawUrl.trim();
-
-      // 1. Google Drive File Link: https://drive.google.com/file/d/FILE_ID/view...
-      const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (driveFileMatch && driveFileMatch[1]) {
-        return `https://drive.google.com/file/d/${driveFileMatch[1]}/preview`;
-      }
-
-      // 2. Google Drive Open ID: https://drive.google.com/open?id=FILE_ID
-      const driveOpenMatch = url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
-      if (driveOpenMatch && driveOpenMatch[1]) {
-        return `https://drive.google.com/file/d/${driveOpenMatch[1]}/preview`;
-      }
-
-      // 3. Google Docs / Sheets / Slides
-      const docsMatch = url.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([a-zA-Z0-9_-]+)/);
-      if (docsMatch && docsMatch[1] && docsMatch[2]) {
-        return `https://docs.google.com/${docsMatch[1]}/d/${docsMatch[2]}/preview`;
-      }
-
-      // 4. YouTube Link -> Embed
-      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      if (ytMatch && ytMatch[1]) {
-        return `https://www.youtube.com/embed/${ytMatch[1]}`;
-      }
-
-      return url;
+    .mobile-menu-btn {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
     }
 
-    // --- RENDER SIDEBAR & CATEGORIES ---
-    function renderSidebar() {
-      // Counts
-      document.getElementById('count-all').textContent = items.length;
-      document.getElementById('count-favorites').textContent = items.filter(i => i.favorite).length;
-
-      // Smart views active state
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const filterVal = btn.getAttribute('data-filter');
-        const isActive = activeFilter === filterVal;
-        btn.className = `nav-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-          isActive 
-            ? 'bg-notion-hover dark:bg-notion-darkHover text-notion-text dark:text-white font-semibold' 
-            : 'text-notion-muted dark:text-notion-darkMuted hover:bg-notion-hover/70 dark:hover:bg-notion-darkHover/70 hover:text-notion-text dark:hover:text-notion-darkText'
-        }`;
-      });
-
-      // Categories list
-      const catNav = document.getElementById('categories-nav');
-      catNav.innerHTML = categories.map(cat => {
-        const count = items.filter(i => i.categoryId === cat.id).length;
-        const isActive = activeFilter === cat.id;
-        return `
-          <div class="group flex items-center justify-between rounded-lg transition-colors ${
-            isActive 
-              ? 'bg-notion-hover dark:bg-notion-darkHover text-notion-text dark:text-white font-semibold' 
-              : 'text-notion-muted dark:text-notion-darkMuted hover:bg-notion-hover/70 dark:hover:bg-notion-darkHover/70 hover:text-notion-text dark:hover:text-notion-darkText'
-          }">
-            <button onclick="selectFilter('${cat.id}')" class="flex-1 flex items-center gap-2.5 px-2.5 py-1.5 text-sm text-left truncate cursor-pointer">
-              <span class="text-base leading-none">${cat.emoji}</span>
-              <span class="truncate">${escapeHtml(cat.name)}</span>
-            </button>
-            <div class="flex items-center pr-2 gap-1">
-              <span class="text-xs opacity-75">${count}</span>
-              ${!cat.id.startsWith('cat-') || categories.length > 1 ? `
-                <button onclick="deleteCategory('${cat.id}', event)" title="Hapus Folder" class="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-black/10 dark:hover:bg-white/10 text-notion-muted hover:text-rose-500 transition-opacity">
-                  <i data-lucide="trash" class="w-3 h-3"></i>
-                </button>
-              ` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      // Populate category dropdown inside Item Modal
-      const catSelect = document.getElementById('item-category');
-      if (catSelect) {
-        catSelect.innerHTML = categories.map(c => 
-          `<option value="${c.id}" class="dark:bg-notion-darkSidebar">${c.emoji} ${escapeHtml(c.name)}</option>`
-        ).join('');
-      }
-
-      lucide.createIcons();
+    .page-heading h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    // --- FILTERING & SORTING ---
-    function selectFilter(filterId) {
-      activeFilter = filterId;
-      renderSidebar();
-      renderArchive();
-      toggleMobileSidebar(false);
+    .page-heading p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
-    function setTypeFilter(type) {
-      activeType = type;
-      renderArchive();
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
 
-    function handleSearch(val) {
-      searchQuery = val.trim().toLowerCase();
-      const clearBtn = document.getElementById('clear-search-btn');
-      clearBtn.classList.toggle('hidden', !searchQuery);
-      renderArchive();
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-main);
+      backdrop-filter: blur(12px);
+      transition: all 0.15s ease;
     }
 
-    function clearSearch() {
-      const input = document.getElementById('search-input');
-      input.value = '';
-      handleSearch('');
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
     }
 
-    function handleSort(val) {
-      sortBy = val;
-      renderArchive();
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
 
-    function getFilteredItems() {
-      return items
-        .filter(item => {
-          // Sidebar filter
-          if (activeFilter === 'favorites' && !item.favorite) return false;
-          if (activeFilter !== 'all' && activeFilter !== 'favorites' && item.categoryId !== activeFilter) return false;
-
-          // Type filter
-          if (activeType !== 'all' && item.type !== activeType) return false;
-
-          // Search query
-          if (searchQuery) {
-            const inTitle = item.title.toLowerCase().includes(searchQuery);
-            const inNotes = (item.notes || '').toLowerCase().includes(searchQuery);
-            const inTags = (item.tags || []).some(t => t.toLowerCase().includes(searchQuery));
-            if (!inTitle && !inNotes && !inTags) return false;
-          }
-
-          return true;
-        })
-        .sort((a, b) => {
-          if (sortBy === 'newest') return new Date(b.createdAt) - new Date(a.createdAt);
-          if (sortBy === 'oldest') return new Date(a.createdAt) - new Date(b.createdAt);
-          if (sortBy === 'title') return a.title.localeCompare(b.title, 'id');
-          if (sortBy === 'favorites') {
-            if (a.favorite === b.favorite) return new Date(b.createdAt) - new Date(a.createdAt);
-            return a.favorite ? -1 : 1;
-          }
-          return 0;
-        });
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
-    // --- RENDER MAIN ARCHIVE GRID ---
-    function renderArchive() {
-      // Update Header Title & Icon
-      const viewTitleEl = document.getElementById('current-view-title');
-      const viewIconEl = document.getElementById('current-view-icon');
-      const viewBadgeEl = document.getElementById('current-view-badge');
-
-      if (activeFilter === 'all') {
-        viewTitleEl.textContent = 'Semua Arsip';
-        viewIconEl.textContent = '📚';
-      } else if (activeFilter === 'favorites') {
-        viewTitleEl.textContent = 'Difavoritkan';
-        viewIconEl.textContent = '⭐';
-      } else {
-        const cat = categories.find(c => c.id === activeFilter);
-        viewTitleEl.textContent = cat ? cat.name : 'Kategori';
-        viewIconEl.textContent = cat ? cat.emoji : '📁';
-      }
-
-      // Update Type Filter Pills UI
-      document.querySelectorAll('.type-pill').forEach(pill => {
-        const isSelected = pill.getAttribute('data-type') === activeType;
-        pill.className = `type-pill px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-1 ${
-          isSelected
-            ? 'bg-stone-800 text-white dark:bg-stone-200 dark:text-stone-900'
-            : 'bg-notion-sidebar dark:bg-notion-darkSidebar text-notion-muted dark:text-notion-darkMuted hover:bg-notion-hover dark:hover:bg-notion-darkHover'
-        }`;
-      });
-
-      const filtered = getFilteredItems();
-      viewBadgeEl.textContent = `${filtered.length} item`;
-
-      const grid = document.getElementById('archive-grid');
-      const emptyState = document.getElementById('empty-state');
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        grid.classList.add('hidden');
-        emptyState.classList.remove('hidden');
-        emptyState.classList.add('flex');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      emptyState.classList.remove('flex');
-      grid.classList.remove('hidden');
-
-      grid.innerHTML = filtered.map(item => {
-        const typeMeta = TYPE_CONFIG[item.type] || TYPE_CONFIG.doc;
-        const cat = categories.find(c => c.id === item.categoryId);
-        const dateStr = formatDate(item.createdAt);
-        const tagsHtml = (item.tags || []).slice(0, 3).map(tag => 
-          `<span class="px-2 py-0.5 text-[11px] rounded-md bg-notion-sidebar dark:bg-notion-darkBg text-notion-muted dark:text-notion-darkMuted border border-notion-border dark:border-notion-darkBorder">#${escapeHtml(tag)}</span>`
-        ).join('');
-
-        return `
-          <article onclick="openPreviewModal('${item.id}')" class="group relative flex flex-col justify-between p-4 rounded-2xl border border-notion-border dark:border-notion-darkBorder bg-white dark:bg-notion-darkSidebar hover:border-stone-300 dark:hover:border-stone-600 hover:shadow-md transition-all duration-150 cursor-pointer">
-            
-            <div>
-              <!-- Card Top Row: Type Badge & Actions -->
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[11px] font-medium border ${typeMeta.badgeClass}">
-                  <span>${typeMeta.emoji}</span>
-                  <span>${typeMeta.label}</span>
-                </span>
-
-                <div class="flex items-center gap-1" onclick="event.stopPropagation()">
-                  <button onclick="toggleItemFavorite('${item.id}')" title="${item.favorite ? 'Hapus dari Favorit' : 'Tandai Favorit'}" class="p-1.5 rounded-lg hover:bg-notion-hover dark:hover:bg-notion-darkHover transition-colors cursor-pointer">
-                    <i data-lucide="star" class="w-4 h-4 ${item.favorite ? 'fill-amber-400 text-amber-400' : 'text-notion-muted opacity-60 group-hover:opacity-100'}"></i>
-                  </button>
-                  <button onclick="openItemModal('${item.id}')" title="Edit" class="p-1.5 rounded-lg hover:bg-notion-hover dark:hover:bg-notion-darkHover text-notion-muted opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                  </button>
-                  <button onclick="deleteItem('${item.id}')" title="Hapus" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/50 text-notion-muted hover:text-rose-600 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Title -->
-              <h3 class="font-semibold text-sm sm:text-[15px] leading-snug mb-1.5 line-clamp-2 group-hover:text-stone-950 dark:group-hover:text-white">
-                ${escapeHtml(item.title)}
-              </h3>
-
-              <!-- Notes Excerpt -->
-              <p class="text-xs text-notion-muted dark:text-notion-darkMuted leading-relaxed line-clamp-3 mb-3">
-                ${item.notes ? escapeHtml(item.notes) : (item.url ? escapeHtml(item.url) : 'Klik untuk melihat detail arsip.')}
-              </p>
-            </div>
-
-            <!-- Card Footer -->
-            <div class="pt-3 border-t border-notion-border/70 dark:border-notion-darkBorder/70 space-y-2.5">
-              ${tagsHtml ? `<div class="flex flex-wrap gap-1">${tagsHtml}</div>` : ''}
-              <div class="flex items-center justify-between text-[11px] text-notion-muted dark:text-notion-darkMuted">
-                <span class="truncate max-w-[65%]">${cat ? `${cat.emoji} ${escapeHtml(cat.name)}` : 'Tanpa Kategori'}</span>
-                <span>${dateStr}</span>
-              </div>
-            </div>
-
-          </article>
-        `;
-      }).join('');
-
-      lucide.createIcons();
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
     }
 
-    // --- ADD / EDIT ITEM MODAL ---
-    function openItemModal(editId = null) {
-      const modal = document.getElementById('item-modal');
-      const form = document.getElementById('item-form');
-      form.reset();
-
-      if (editId) {
-        const item = items.find(i => i.id === editId);
-        if (!item) return;
-        document.getElementById('item-modal-title').textContent = 'Edit Arsip';
-        document.getElementById('item-id').value = item.id;
-        document.getElementById('item-title').value = item.title;
-        document.getElementById('item-type').value = item.type;
-        document.getElementById('item-category').value = item.categoryId;
-        document.getElementById('item-url').value = item.url || '';
-        document.getElementById('item-notes').value = item.notes || '';
-        document.getElementById('item-tags').value = (item.tags || []).join(', ');
-        formFavoriteState = !!item.favorite;
-      } else {
-        document.getElementById('item-modal-title').textContent = 'Tambah Arsip Baru';
-        document.getElementById('item-id').value = '';
-        // Pre-select active category if currently viewing one
-        if (activeFilter !== 'all' && activeFilter !== 'favorites') {
-          document.getElementById('item-category').value = activeFilter;
-        }
-        formFavoriteState = false;
-      }
-
-      updateFormFavoriteIcon();
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('item-title').focus();
+    .btn-danger {
+      color: #ef4444;
     }
 
-    function closeItemModal() {
-      const modal = document.getElementById('item-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: #ef4444;
     }
 
-    function toggleFormFavorite() {
-      formFavoriteState = !formFavoriteState;
-      updateFormFavoriteIcon();
+    /* Search & Filter Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
     }
 
-    function updateFormFavoriteIcon() {
-      const icon = document.getElementById('form-fav-icon');
-      if (formFavoriteState) {
-        icon.classList.add('fill-amber-400', 'text-amber-400');
-        icon.classList.remove('text-notion-muted');
-      } else {
-        icon.classList.remove('fill-amber-400', 'text-amber-400');
-        icon.classList.add('text-notion-muted');
-      }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
     }
 
-    function handleTypeChange(val) {
-      const urlInput = document.getElementById('item-url');
-      if (val === 'pdf') {
-        urlInput.placeholder = 'https://drive.google.com/file/d/.../view atau link .pdf';
-      } else if (val === 'media') {
-        urlInput.placeholder = 'https://... (link langsung gambar .jpg/.png atau Google Drive)';
-      } else if (val === 'note') {
-        urlInput.placeholder = 'Opsional: link referensi tambahan jika ada';
-      } else {
-        urlInput.placeholder = 'https://...';
-      }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 14px;
+      backdrop-filter: blur(12px);
+      outline: none;
     }
 
-    function saveItem(event) {
-      event.preventDefault();
-      const id = document.getElementById('item-id').value;
-      const title = document.getElementById('item-title').value.trim();
-      const type = document.getElementById('item-type').value;
-      const categoryId = document.getElementById('item-category').value;
-      const url = document.getElementById('item-url').value.trim();
-      const notes = document.getElementById('item-notes').value.trim();
-      const rawTags = document.getElementById('item-tags').value;
-      const tags = rawTags
-        .split(',')
-        .map(t => t.trim().replace(/^#/, ''))
-        .filter(Boolean);
-
-      if (!title) return;
-
-      if (id) {
-        const idx = items.findIndex(i => i.id === id);
-        if (idx !== -1) {
-          items[idx] = {
-            ...items[idx],
-            title,
-            type,
-            categoryId,
-            url,
-            notes,
-            tags,
-            favorite: formFavoriteState
-          };
-          showToast('Arsip berhasil diperbarui');
-        }
-      } else {
-        const newItem = {
-          id: 'item-' + Date.now(),
-          title,
-          type,
-          categoryId,
-          url,
-          notes,
-          tags,
-          favorite: formFavoriteState,
-          createdAt: new Date().toISOString()
-        };
-        items.unshift(newItem);
-        showToast('Arsip baru berhasil disimpan');
-      }
-
-      persistData();
-      closeItemModal();
-      renderSidebar();
-      renderArchive();
+    .search-box input:focus {
+      border-color: var(--accent);
     }
 
-    function toggleItemFavorite(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      item.favorite = !item.favorite;
-      persistData();
-      renderSidebar();
-      renderArchive();
-      showToast(item.favorite ? 'Ditambahkan ke Favorit' : 'Dihapus dari Favorit');
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
     }
 
-    function deleteItem(id) {
-      items = items.filter(i => i.id !== id);
-      persistData();
-      renderSidebar();
-      renderArchive();
-      showToast('Arsip telah dihapus');
+    .type-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    // --- PREVIEW MODAL ---
-    function openPreviewModal(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      currentPreviewId = id;
-
-      const typeMeta = TYPE_CONFIG[item.type] || TYPE_CONFIG.doc;
-      const cat = categories.find(c => c.id === item.categoryId);
-
-      document.getElementById('preview-type-icon').textContent = typeMeta.emoji;
-      document.getElementById('preview-title').textContent = item.title;
-      document.getElementById('preview-category').textContent = cat ? `${cat.emoji} ${cat.name}` : 'Tanpa Kategori';
-      document.getElementById('preview-date').textContent = formatDate(item.createdAt, true);
-
-      // Favorite Icon
-      const favIcon = document.getElementById('preview-fav-icon');
-      if (item.favorite) {
-        favIcon.classList.add('fill-amber-400', 'text-amber-400');
-      } else {
-        favIcon.classList.remove('fill-amber-400', 'text-amber-400');
-      }
-
-      // External Link Button & Raw URL
-      const extBtn = document.getElementById('preview-external-link');
-      const urlSection = document.getElementById('preview-url-section');
-      const rawUrlInput = document.getElementById('preview-raw-url');
-
-      if (item.url) {
-        extBtn.href = item.url;
-        extBtn.classList.remove('hidden');
-        extBtn.classList.add('inline-flex');
-        urlSection.classList.remove('hidden');
-        rawUrlInput.value = item.url;
-      } else {
-        extBtn.classList.add('hidden');
-        extBtn.classList.remove('inline-flex');
-        urlSection.classList.add('hidden');
-      }
-
-      // Notes & Tags
-      document.getElementById('preview-notes').textContent = item.notes || 'Tidak ada catatan tambahan.';
-      const tagsContainer = document.getElementById('preview-tags');
-      const tagsSection = document.getElementById('preview-tags-section');
-      if (item.tags && item.tags.length > 0) {
-        tagsSection.classList.remove('hidden');
-        tagsContainer.innerHTML = item.tags.map(t => 
-          `<span class="px-2.5 py-1 text-xs rounded-lg bg-notion-sidebar dark:bg-notion-darkBg border border-notion-border dark:border-notion-darkBorder">#${escapeHtml(t)}</span>`
-        ).join('');
-      } else {
-        tagsSection.classList.add('hidden');
-      }
-
-      // Stage Content (Embed / Image / Rich Note View)
-      const stage = document.getElementById('preview-stage');
-      const embedUrl = convertToEmbedUrl(item.url, item.type);
-
-      if (item.type === 'note' && !embedUrl) {
-        stage.innerHTML = `
-          <div class="w-full h-full overflow-y-auto p-6 sm:p-10 bg-white dark:bg-notion-darkBg">
-            <div class="max-w-2xl mx-auto">
-              <div class="text-3xl mb-4">📝</div>
-              <h2 class="text-xl sm:text-2xl font-bold mb-6 pb-4 border-b border-notion-border dark:border-notion-darkBorder">${escapeHtml(item.title)}</h2>
-              <div class="text-sm sm:text-base leading-relaxed whitespace-pre-wrap text-notion-text dark:text-notion-darkText">${escapeHtml(item.notes || 'Catatan kosong.')}</div>
-            </div>
-          </div>
-        `;
-      } else if (item.type === 'media' && embedUrl && !embedUrl.includes('drive.google.com')) {
-        stage.innerHTML = `
-          <div class="p-4 flex items-center justify-center w-full h-full">
-            <img src="${escapeHtml(embedUrl)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='https://placehold.co/800x500/27272a/a1a1aa?text=Pratinjau+Gambar+Tidak+Tersedia';" class="max-w-full max-h-full rounded-xl shadow-lg object-contain" />
-          </div>
-        `;
-      } else if (embedUrl) {
-        stage.innerHTML = `
-          <div class="w-full h-full flex flex-col">
-            <iframe src="${escapeHtml(embedUrl)}" class="w-full flex-1 border-0 bg-white" allow="autoplay; fullscreen" loading="lazy"></iframe>
-            <div class="px-4 py-2 bg-notion-sidebar dark:bg-notion-darkBg border-t border-notion-border dark:border-notion-darkBorder text-[11px] text-notion-muted flex items-center justify-between">
-              <span>Jika pratinjau tidak muncul karena kebijakan situs sumber, gunakan tombol <b>Buka Tab Baru</b> di kanan atas.</span>
-            </div>
-          </div>
-        `;
-      } else {
-        stage.innerHTML = `
-          <div class="text-center p-8 max-w-sm">
-            <div class="text-4xl mb-3">${typeMeta.emoji}</div>
-            <p class="text-sm font-medium mb-1">Tidak ada tautan terlampir</p>
-            <p class="text-xs text-notion-muted">Item ini hanya berisi judul dan catatan di panel samping.</p>
-          </div>
-        `;
-      }
-
-      const modal = document.getElementById('preview-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closePreviewModal() {
-      const modal = document.getElementById('preview-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.getElementById('preview-stage').innerHTML = ''; // Stop iframes/media
-      currentPreviewId = null;
-    }
-
-    function togglePreviewFavorite() {
-      if (!currentPreviewId) return;
-      toggleItemFavorite(currentPreviewId);
-      const item = items.find(i => i.id === currentPreviewId);
-      const favIcon = document.getElementById('preview-fav-icon');
-      if (item && item.favorite) {
-        favIcon.classList.add('fill-amber-400', 'text-amber-400');
-      } else {
-        favIcon.classList.remove('fill-amber-400', 'text-amber-400');
-      }
-    }
-
-    function editFromPreview() {
-      const id = currentPreviewId;
-      closePreviewModal();
-      if (id) openItemModal(id);
-    }
-
-    function deleteFromPreview() {
-      const id = currentPreviewId;
-      closePreviewModal();
-      if (id) deleteItem(id);
-    }
-
-    function copyPreviewUrl() {
-      const input = document.getElementById('preview-raw-url');
-      if (!input || !input.value) return;
-      input.select();
-      document.execCommand('copy');
-      showToast('Tautan disalin ke clipboard');
-    }
-
-    // --- CUSTOM CATEGORIES ---
-    function openCategoryModal() {
-      const modal = document.getElementById('category-modal');
-      document.getElementById('cat-name').value = '';
-      document.getElementById('cat-emoji').value = '📂';
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('cat-name').focus();
-    }
-
-    function closeCategoryModal() {
-      const modal = document.getElementById('category-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function addCustomCategory(event) {
-      event.preventDefault();
-      const name = document.getElementById('cat-name').value.trim();
-      const emoji = document.getElementById('cat-emoji').value.trim() || '📂';
-      if (!name) return;
-
-      const newCat = {
-        id: 'custom-' + Date.now(),
-        name,
-        emoji
-      };
-      categories.push(newCat);
-      persistData();
-      closeCategoryModal();
-      selectFilter(newCat.id);
-      showToast(`Folder "${name}" ditambahkan`);
-    }
-
-    function deleteCategory(catId, event) {
-      event.stopPropagation();
-      if (categories.length <= 1) {
-        showToast('Minimal harus ada 1 kategori tersisa');
-        return;
-      }
-      const fallbackCat = categories.find(c => c.id !== catId);
-      // Move orphaned items to fallback category
-      items = items.map(item => item.categoryId === catId ? { ...item, categoryId: fallbackCat.id } : item);
-      categories = categories.filter(c => c.id !== catId);
-      if (activeFilter === catId) activeFilter = 'all';
-
-      persistData();
-      renderSidebar();
-      renderArchive();
-      showToast('Kategori dihapus & isinya dipindahkan');
-    }
-
-    // --- EXPORT & IMPORT JSON BACKUP ---
-    function exportBackup() {
-      const payload = {
-        app: 'Arsip Pribadi',
-        exportedAt: new Date().toISOString(),
-        categories,
-        items
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const dateStamp = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `backup-arsip-pribadi-${dateStamp}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('File cadangan (.json) berhasil diunduh');
-    }
-
-    function importBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed.items) && Array.isArray(parsed.categories)) {
-            categories = parsed.categories;
-            items = parsed.items;
-            activeFilter = 'all';
-            persistData();
-            renderSidebar();
-            renderArchive();
-            showToast(`Berhasil memulihkan ${items.length} arsip!`);
-          } else {
-            showToast('Format file JSON tidak valid');
-          }
-        } catch (err) {
-          showToast('Gagal membaca file cadangan');
-        }
-        event.target.value = '';
-      };
-      reader.readAsText(file);
-    }
-
-    // --- HELP & MOBILE SIDEBAR ---
-    function openHelpModal() {
-      const m = document.getElementById('help-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeHelpModal() {
-      const m = document.getElementById('help-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function toggleMobileSidebar(open) {
-      const sidebar = document.getElementById('sidebar');
-      const backdrop = document.getElementById('sidebar-backdrop');
-      if (open) {
-        sidebar.classList.remove('-translate-x-full');
-        backdrop.classList.remove('hidden');
-      } else {
-        sidebar.classList.add('-translate-x-full');
-        backdrop.classList.add('hidden');
-      }
-    }
-
-    // --- UTILITIES ---
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    function formatDate(isoString, full = false) {
-      try {
-        const date = new Date(isoString);
-        return date.toLocaleDateString('id-ID', {
-          day: 'numeric',
-          month: full ? 'long' : 'short',
-          year: 'numeric'
-        });
-      } catch {
-        return '';
-      }
-    }
-
-    function showToast(message) {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = 'px-4 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-medium shadow-lg flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0';
-      toast.innerHTML = `<span>✓</span><span>${escapeHtml(message)}</span>`;
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
-
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-      }, 2800);
-    }
-
-    // Close modals with Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closePreviewModal();
-        closeItemModal();
-        closeCategoryModal();
-        closeHelpModal();
-      }
-    });
-
-    // Start App
-    window.addEventListener('DOMContentLoaded', init);
-  </script>
-</body>
-</html>
+    .filter-pill {
+      padding: 8px 1
