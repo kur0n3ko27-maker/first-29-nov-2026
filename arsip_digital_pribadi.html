@@ -391,4 +391,1168 @@
     }
 
     .filter-pill {
-      padding: 8px 1
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Archive Grid */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge-type {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(125, 125, 125, 0.12);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-source {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: rgba(125, 125, 125, 0.1);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-top: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(125, 125, 125, 0.1);
+      color: var(--text-muted);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .icon-btn:hover {
+      background: rgba(125, 125, 125, 0.15);
+      color: var(--text-main);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--card-bg);
+      border: 1px dashed var(--border-color);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--sidebar-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal.modal-lg {
+      max-width: 920px;
+      height: 88vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 18px;
+    }
+
+    .modal-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: rgba(125, 125, 125, 0.06);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    .source-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .source-tab {
+      padding: 9px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: rgba(125, 125, 125, 0.05);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .source-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-color);
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    /* Viewer Area */
+    .viewer-body {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 300px;
+    }
+
+    .viewer-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 450px;
+      border: none;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .viewer-note {
+      white-space: pre-wrap;
+      line-height: 1.7;
+      font-size: 14.5px;
+      padding: 16px;
+      background: rgba(125, 125, 125, 0.06);
+      border-radius: 10px;
+    }
+
+    /* Theme Customizer */
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      border-color: var(--text-main);
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 820px) {
+      aside {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+      }
+      aside.open {
+        transform: translateX(0);
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      main {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="wallpaper-layer"></div>
+  <div id="wallpaper-overlay"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-logo">A</div>
+        <div>
+          <div class="brand-title">Azkia Space</div>
+          <div class="brand-sub">Personal Archive & Vault</div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">
+        <span>Folder Arsip</span>
+        <button class="add-folder-btn" id="btnAddFolder" title="Tambah Folder Baru">+</button>
+      </div>
+      <ul class="folder-list" id="folderList"></ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="storage-box">
+        <div style="display:flex; justify-content:space-between;">
+          <span>Penyimpanan Lokal</span>
+          <span id="storageText">Menghitung...</span>
+        </div>
+        <div class="storage-bar">
+          <div class="storage-fill" id="storageFill"></div>
+        </div>
+      </div>
+      <div class="backup-row">
+        <button class="btn btn-sm" id="btnExport">Export JSON</button>
+        <button class="btn btn-sm" id="btnImport">Import JSON</button>
+        <input type="file" id="importFileInput" accept=".json" hidden />
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="btnMobileMenu">☰</button>
+        <div class="page-heading">
+          <h1 id="currentFolderTitle">Semua Arsip</h1>
+          <p id="archiveStats">0 item tersimpan</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn" id="btnOpenTheme">🎨 Tampilan</button>
+        <button class="btn btn-primary" id="btnOpenAdd">+ Tambah Arsip</button>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari judul, catatan, atau tag..." />
+      </div>
+      <div class="type-filters" id="typeFilters">
+        <button class="filter-pill active" data-type="all">Semua</button>
+        <button class="filter-pill" data-type="pdf">PDF</button>
+        <button class="filter-pill" data-type="image">Gambar</button>
+        <button class="filter-pill" data-type="link">Link / Web</button>
+        <button class="filter-pill" data-type="note">Catatan</button>
+        <button class="filter-pill" data-type="media">Audio / Video</button>
+      </div>
+    </div>
+
+    <div class="archive-grid" id="archiveGrid"></div>
+  </main>
+
+  <!-- Modal Tambah / Edit Arsip -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="addModalTitle">Tambah ke Azkia Space</h2>
+        <button class="close-modal" data-close="addModal">✕</button>
+      </div>
+
+      <form id="archiveForm">
+        <input type="hidden" id="editItemId" />
+
+        <div class="source-tabs">
+          <div class="source-tab active" data-source="local">📁 File Lokal</div>
+          <div class="source-tab" data-source="url">🔗 Link / GDrive</div>
+          <div class="source-tab" data-source="note">📝 Catatan Teks</div>
+        </div>
+
+        <!-- Panel File Lokal -->
+        <div id="panelLocal" class="form-group">
+          <div class="dropzone" id="dropzone">
+            <div style="font-size: 26px; margin-bottom: 6px;">📄</div>
+            <div id="dropzoneText" style="font-size: 13.5px; font-weight: 500;">
+              Klik atau tarik file ke sini (PDF, Gambar, Audio, Video, Teks)
+            </div>
+            <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;">
+              Tersimpan langsung di browser perangkat ini (bisa dibuka offline)
+            </div>
+            <input type="file" id="localFileInput" hidden />
+          </div>
+        </div>
+
+        <!-- Panel URL / Google Drive -->
+        <div id="panelUrl" class="form-group" style="display:none;">
+          <label>Tautan URL / Google Drive</label>
+          <input type="url" class="form-control" id="itemUrl" placeholder="https://drive.google.com/file/d/.../view" />
+        </div>
+
+        <!-- Panel Catatan -->
+        <div id="panelNote" class="form-group" style="display:none;">
+          <label>Isi Catatan</label>
+          <textarea class="form-control" id="itemNoteContent" rows="5" placeholder="Tulis ringkasan materi, kutipan, atau catatan penting..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Judul Arsip *</label>
+          <input type="text" class="form-control" id="itemTitle" required placeholder="Contoh: Modul Kalkulus Integral" />
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Folder</label>
+            <select class="form-control" id="itemFolder"></select>
+          </div>
+          <div class="form-group">
+            <label>Jenis Konten</label>
+            <select class="form-control" id="itemType">
+              <option value="pdf">PDF / Dokumen</option>
+              <option value="image">Gambar</option>
+              <option value="link">Link / Artikel</option>
+              <option value="note">Catatan</option>
+              <option value="media">Audio / Video</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Deskripsi Singkat</label>
+          <input type="text" class="form-control" id="itemDesc" placeholder="Keterangan tambahan (opsional)" />
+        </div>
+
+        <div class="form-group">
+          <label>Tag (pisahkan dengan koma)</label>
+          <input type="text" class="form-control" id="itemTags" placeholder="kalkulus, semester 1, penting" />
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap: 8px; margin-top: 18px;">
+          <button type="button" class="btn" data-close="addModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Arsip</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Viewer / Pembaca -->
+  <div class="modal-backdrop" id="viewerModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="viewerTitle">Judul Arsip</h2>
+          <div id="viewerMeta" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a id="viewerExternalBtn" class="btn btn-sm" target="_blank" rel="noopener">Buka Tab Baru ↗</a>
+          <button id="viewerDownloadBtn" class="btn btn-sm btn-primary" style="display:none;">Unduh File</button>
+          <button class="close-modal" data-close="viewerModal">✕</button>
+        </div>
+      </div>
+      <div class="viewer-body" id="viewerBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Kustomisasi Tampilan -->
+  <div class="modal-backdrop" id="themeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🎨 Kustomisasi Azkia Space</h2>
+        <button class="close-modal" data-close="themeModal">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Mode Tema</label>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-sm" id="btnLightMode">☀️ Terang (Light)</button>
+          <button type="button" class="btn btn-sm" id="btnDarkMode">🌙 Gelap (Dark)</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Warna Aksen Utama</label>
+        <div class="swatch-row" id="accentSwatches">
+          <button type="button" class="swatch" data-accent="#2563eb" style="background:#2563eb;"></button>
+          <button type="button" class="swatch" data-accent="#0f172a" style="background:#0f172a;"></button>
+          <button type="button" class="swatch" data-accent="#059669" style="background:#059669;"></button>
+          <button type="button" class="swatch" data-accent="#7c3aed" style="background:#7c3aed;"></button>
+          <button type="button" class="swatch" data-accent="#db2777" style="background:#db2777;"></button>
+          <button type="button" class="swatch" data-accent="#ea580c" style="background:#ea580c;"></button>
+          <input type="color" id="accentPicker" value="#2563eb" title="Pilih warna bebas" style="width:32px; height:32px; border:none; background:none; cursor:pointer;" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Warna Latar Belakang (Background)</label>
+        <div class="swatch-row">
+          <button type="button" class="swatch" data-bg="#f8fafc" style="background:#f8fafc; border:1px solid #cbd5e1;"></button>
+          <button type="button" class="swatch" data-bg="#fdf8f6" style="background:#fdf8f6; border:1px solid #cbd5e1;"></button>
+          <button type="button" class="swatch" data-bg="#f0fdf4" style="background:#f0fdf4; border:1px solid #cbd5e1;"></button>
+          <button type="button" class="swatch" data-bg="#faf5ff" style="background:#faf5ff; border:1px solid #cbd5e1;"></button>
+          <button type="button" class="swatch" data-bg="#0b1120" style="background:#0b1120;"></button>
+          <input type="color" id="bgPicker" value="#f8fafc" title="Pilih warna background bebas" style="width:32px; height:32px; border:none; background:none; cursor:pointer;" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Gambar Wallpaper (URL atau Upload Gambar)</label>
+        <input type="url" class="form-control" id="wallpaperUrlInput" placeholder="Tempel link gambar (https://...)" style="margin-bottom:8px;" />
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-sm" id="btnUploadWallpaper">🖼️ Pilih Gambar dari Perangkat</button>
+          <button type="button" class="btn btn-sm btn-danger" id="btnRemoveWallpaper">Hapus Wallpaper</button>
+          <input type="file" id="wallpaperFileInput" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Tingkat Blur Wallpaper: <span id="blurValLabel">0px</span></label>
+        <input type="range" id="blurRange" min="0" max="20" value="0" style="width:100%;" />
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top: 16px;">
+        <button type="button" class="btn btn-primary" data-close="themeModal">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- IndexedDB Setup untuk File Lokal ---
+    const DB_NAME = 'AzkiaSpaceDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'files';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveFileToDB(id, fileBlob, fileName, fileType) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put({ id, blob: fileBlob, name: fileName, type: fileType });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getFileFromDB(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(id);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteFileFromDB(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    // --- State & Default Data ---
+    const DEFAULT_FOLDERS = [
+      { id: 'all', name: 'Semua Arsip', icon: '🗂️', system: true },
+      { id: 'kuliah', name: 'Kuliah Matematika', icon: '📐' },
+      { id: 'organisasi', name: 'Organisasi & Kepanitiaan', icon: '🏛️' },
+      { id: 'bacaan', name: 'Bacaan & Novel', icon: '📚' },
+      { id: 'referensi', name: 'Catatan & Referensi', icon: '✨' }
+    ];
+
+    const DEFAULT_ITEMS = [
+      {
+        id: 'welcome-1',
+        title: 'Selamat Datang di Azkia Space!',
+        folder: 'referensi',
+        type: 'note',
+        source: 'note',
+        content: 'Halo Azkia! Ini adalah ruang arsip pribadimu.\n\nKamu bisa menyimpan:\n1. File PDF, gambar, audio, atau video langsung dari perangkat (tersimpan offline di browser).\n2. Link Google Drive / artikel web (otomatis bisa dibaca langsung di dalam layar).\n3. Catatan teks & ringkasan kuliah.\n\nKlik tombol "🎨 Tampilan" di kanan atas untuk mengganti warna tema atau memasang wallpaper favoritmu!',
+        desc: 'Panduan singkat penggunaan Azkia Space',
+        tags: ['panduan', 'azkia-space'],
+        createdAt: new Date().toISOString()
+      }
+    ];
+
+    const DEFAULT_THEME = {
+      dark: false,
+      accent: '#2563eb',
+      bg: '#f8fafc',
+      wallpaper: '',
+      blur: 0
+    };
+
+    let folders = JSON.parse(localStorage.getItem('azkia_folders')) || DEFAULT_FOLDERS;
+    let items = JSON.parse(localStorage.getItem('azkia_items')) || DEFAULT_ITEMS;
+    let theme = JSON.parse(localStorage.getItem('azkia_theme')) || DEFAULT_THEME;
+
+    let activeFolder = 'all';
+    let activeType = 'all';
+    let searchQuery = '';
+    let currentSourceTab = 'local';
+    let selectedLocalFile = null;
+    let activeObjectUrl = null;
+
+    function saveState() {
+      localStorage.setItem('azkia_folders', JSON.stringify(folders));
+      localStorage.setItem('azkia_items', JSON.stringify(items));
+      updateStorageInfo();
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle('dark', theme.dark);
+      document.documentElement.style.setProperty('--accent', theme.accent);
+      document.documentElement.style.setProperty('--accent-hover', theme.accent);
+      document.documentElement.style.setProperty('--bg-color', theme.bg);
+      document.documentElement.style.setProperty('--bg-blur', theme.blur + 'px');
+
+      const wpLayer = document.getElementById('wallpaper-layer');
+      if (theme.wallpaper) {
+        wpLayer.style.backgroundImage = `url("${theme.wallpaper}")`;
+        document.body.classList.add('has-wallpaper');
+      } else {
+        wpLayer.style.backgroundImage = 'none';
+        document.body.classList.remove('has-wallpaper');
+      }
+
+      document.getElementById('accentPicker').value = theme.accent;
+      document.getElementById('bgPicker').value = theme.bg;
+      document.getElementById('blurRange').value = theme.blur;
+      document.getElementById('blurValLabel').textContent = theme.blur + 'px';
+      localStorage.setItem('azkia_theme', JSON.stringify(theme));
+    }
+
+    async function updateStorageInfo() {
+      if (navigator.storage && navigator.storage.estimate) {
+        try {
+          const est = await navigator.storage.estimate();
+          const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
+          const quotaGB = ((est.quota || 0) / (1024 * 1024 * 1024)).toFixed(1);
+          const pct = est.quota ? Math.min(100, ((est.usage / est.quota) * 100)).toFixed(1) : 0;
+          document.getElementById('storageText').textContent = `${usedMB} MB / ${quotaGB} GB`;
+          document.getElementById('storageFill').style.width = pct + '%';
+        } catch (e) {
+          document.getElementById('storageText').textContent = 'Aktif';
+        }
+      }
+    }
+
+    // --- Render Sidebar Folders ---
+    function renderFolders() {
+      const list = document.getElementById('folderList');
+      const select = document.getElementById('itemFolder');
+      list.innerHTML = '';
+      select.innerHTML = '';
+
+      folders.forEach(f => {
+        const count = f.id === 'all' ? items.length : items.filter(i => i.folder === f.id).length;
+        const li = document.createElement('li');
+        li.className = `folder-item ${activeFolder === f.id ? 'active' : ''}`;
+        li.innerHTML = `
+          <span class="folder-left"><span>${f.icon}</span> <span>${f.name}</span></span>
+          <span class="folder-count">${count}</span>
+        `;
+        li.onclick = () => {
+          activeFolder = f.id;
+          document.getElementById('currentFolderTitle').textContent = `${f.icon} ${f.name}`;
+          document.getElementById('sidebar').classList.remove('open');
+          renderFolders();
+          renderItems();
+        };
+        list.appendChild(li);
+
+        if (!f.system) {
+          const opt = document.createElement('option');
+          opt.value = f.id;
+          opt.textContent = `${f.icon} ${f.name}`;
+          select.appendChild(opt);
+        }
+      });
+    }
+
+    // --- Render Archive Cards ---
+    function renderItems() {
+      const grid = document.getElementById('archiveGrid');
+      const filtered = items.filter(item => {
+        const matchFolder = activeFolder === 'all' || item.folder === activeFolder;
+        const matchType = activeType === 'all' || item.type === activeType;
+        const q = searchQuery.toLowerCase();
+        const matchSearch = !q ||
+          item.title.toLowerCase().includes(q) ||
+          (item.desc && item.desc.toLowerCase().includes(q)) ||
+          (item.tags && item.tags.some(t => t.toLowerCase().includes(q)));
+        return matchFolder && matchType && matchSearch;
+      });
+
+      document.getElementById('archiveStats').textContent = `${filtered.length} item ditampilkan`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:32px; margin-bottom:8px;">📭</div>
+            <div style="font-weight:600; color:var(--text-main);">Belum ada arsip di sini</div>
+            <div style="font-size:13px; margin-top:4px;">Klik tombol "+ Tambah Arsip" untuk mengunggah file atau menyimpan link.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const typeBadgeMap = {
+        pdf: '📄 PDF',
+        image: '🖼️ Gambar',
+        link: '🔗 Link',
+        note: '📝 Catatan',
+        media: '🎬 Media'
+      };
+
+      const sourceBadgeMap = {
+        local: 'Lokal',
+        url: 'Link',
+        note: 'Teks'
+      };
+
+      grid.innerHTML = '';
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const dateStr = new Date(item.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        const tagsHtml = (item.tags || []).map(t => `<span class="tag">#${t}</span>`).join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="badge-type">${typeBadgeMap[item.type] || '📁 File'}</span>
+              <span class="badge-source">${sourceBadgeMap[item.source] || 'Arsip'}</span>
+            </div>
+            <div class="card-title">${escapeHtml(item.title)}</div>
+            ${item.desc ? `<div class="card-desc">${escapeHtml(item.desc)}</div>` : ''}
+            ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ''}
+          </div>
+          <div class="card-footer">
+            <span>${dateStr}</span>
+            <div class="card-actions">
+              <button class="icon-btn btn-edit" title="Edit">✏️</button>
+              <button class="icon-btn btn-del" title="Hapus">🗑️</button>
+            </div>
+          </div>
+        `;
+
+        card.onclick = (e) => {
+          if (e.target.closest('.btn-edit')) {
+            e.stopPropagation();
+            openEditModal(item);
+            return;
+          }
+          if (e.target.closest('.btn-del')) {
+            e.stopPropagation();
+            deleteItem(item.id);
+            return;
+          }
+          openViewer(item);
+        };
+
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // --- Convert Google Drive Link to Preview ---
+    function formatPreviewUrl(url) {
+      if (!url) return '';
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
+      return url;
+    }
+
+    // --- Viewer Modal ---
+    async function openViewer(item) {
+      if (activeObjectUrl) {
+        URL.revokeObjectURL(activeObjectUrl);
+        activeObjectUrl = null;
+      }
+
+      const modal = document.getElementById('viewerModal');
+      const body = document.getElementById('viewerBody');
+      const extBtn = document.getElementById('viewerExternalBtn');
+      const dlBtn = document.getElementById('viewerDownloadBtn');
+
+      document.getElementById('viewerTitle').textContent = item.title;
+      document.getElementById('viewerMeta').textContent = item.desc || 'Azkia Space Archive';
+      body.innerHTML = '';
+      extBtn.style.display = 'none';
+      dlBtn.style.display = 'none';
+
+      if (item.source === 'note') {
+        body.innerHTML = `<div class="viewer-note">${escapeHtml(item.content || '')}</div>`;
+      } else if (item.source === 'url') {
+        const previewUrl = formatPreviewUrl(item.url);
+        extBtn.href = item.url;
+        extBtn.style.display = 'inline-flex';
+        if (item.type === 'image') {
+          body.innerHTML = `<img src="${item.url}" style="max-width:100%; border-radius:10px; margin:auto;" />`;
+        } else {
+          body.innerHTML = `<iframe class="viewer-frame" src="${previewUrl}"></iframe>`;
+        }
+      } else if (item.source === 'local') {
+        const record = await getFileFromDB(item.id);
+        if (!record || !record.blob) {
+          body.innerHTML = `<div class="viewer-note">File lokal tidak ditemukan di browser perangkat ini.</div>`;
+        } else {
+          activeObjectUrl = URL.createObjectURL(record.blob);
+          dlBtn.style.display = 'inline-flex';
+          dlBtn.onclick = () => {
+            const a = document.createElement('a');
+            a.href = activeObjectUrl;
+            a.download = record.name || item.title;
+            a.click();
+          };
+
+          const mime = record.type || '';
+          if (mime.startsWith('image/')) {
+            body.innerHTML = `<img src="${activeObjectUrl}" style="max-width:100%; max-height:70vh; object-fit:contain; border-radius:10px; margin:auto;" />`;
+          } else if (mime.startsWith('audio/')) {
+            body.innerHTML = `<audio controls src="${activeObjectUrl}" style="width:100%; margin:auto;"></audio>`;
+          } else if (mime.startsWith('video/')) {
+            body.innerHTML = `<video controls src="${activeObjectUrl}" style="max-width:100%; max-height:70vh; border-radius:10px; margin:auto;"></video>`;
+          } else if (mime.startsWith('text/')) {
+            const text = await record.blob.text();
+            body.innerHTML = `<div class="viewer-note">${escapeHtml(text)}</div>`;
+          } else {
+            body.innerHTML = `<iframe class="viewer-frame" src="${activeObjectUrl}"></iframe>`;
+          }
+        }
+      }
+
+      modal.classList.add('open');
+    }
+
+    // --- Add & Edit Logic ---
+    function switchSourceTab(source) {
+      currentSourceTab = source;
+      document.querySelectorAll('.source-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.source === source);
+      });
+      document.getElementById('panelLocal').style.display = source === 'local' ? 'block' : 'none';
+      document.getElementById('panelUrl').style.display = source === 'url' ? 'block' : 'none';
+      document.getElementById('panelNote').style.display = source === 'note' ? 'block' : 'none';
+      if (source === 'note') document.getElementById('itemType').value = 'note';
+      if (source === 'url') document.getElementById('itemType').value = 'pdf';
+    }
+
+    document.querySelectorAll('.source-tab').forEach(tab => {
+      tab.onclick = () => switchSourceTab(tab.dataset.source);
+    });
+
+    function handleLocalFileSelect(file) {
+      if (!file) return;
+      selectedLocalFile = file;
+      document.getElementById('dropzoneText').textContent = `✅ Terpilih: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      if (!document.getElementById('itemTitle').value) {
+        document.getElementById('itemTitle').value = file.name.replace(/\.[^/.]+$/, '');
+      }
+      if (file.type === 'application/pdf') document.getElementById('itemType').value = 'pdf';
+      else if (file.type.startsWith('image/')) document.getElementById('itemType').value = 'image';
+      else if (file.type.startsWith('audio/') || file.type.startsWith('video/')) document.getElementById('itemType').value = 'media';
+      else if (file.type.startsWith('text/')) document.getElementById('itemType').value = 'note';
+    }
+
+    const dropzone = document.getElementById('dropzone');
+    const localInput = document.getElementById('localFileInput');
+    dropzone.onclick = () => localInput.click();
+    localInput.onchange = (e) => handleLocalFileSelect(e.target.files[0]);
+    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('dragover'); };
+    dropzone.ondragleave = () => dropzone.classList.remove('dragover');
+    dropzone.ondrop = (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleLocalFileSelect(e.dataTransfer.files[0]);
+    };
+
+    document.getElementById('btnOpenAdd').onclick = () => {
+      document.getElementById('archiveForm').reset();
+      document.getElementById('editItemId').value = '';
+      document.getElementById('addModalTitle').textContent = 'Tambah ke Azkia Space';
+      selectedLocalFile = null;
+      document.getElementById('dropzoneText').textContent = 'Klik atau tarik file ke sini (PDF, Gambar, Audio, Video, Teks)';
+      if (activeFolder !== 'all') document.getElementById('itemFolder').value = activeFolder;
+      switchSourceTab('local');
+      document.getElementById('addModal').classList.add('open');
+    };
+
+    function openEditModal(item) {
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('addModalTitle').textContent = 'Edit Arsip';
+      document.getElementById('itemTitle').value = item.title;
+      document.getElementById('itemFolder').value = item.folder;
+      document.getElementById('itemType').value = item.type;
+      document.getElementById('itemDesc').value = item.desc || '';
+      document.getElementById('itemTags').value = (item.tags || []).join(', ');
+      switchSourceTab(item.source);
+      if (item.source === 'url') document.getElementById('itemUrl').value = item.url || '';
+      if (item.source === 'note') document.getElementById('itemNoteContent').value = item.content || '';
+      document.getElementById('addModal').classList.add('open');
+    }
+
+    document.getElementById('archiveForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editItemId').value;
+      const id = editId || 'item-' + Date.now();
+      const title = document.getElementById('itemTitle').value.trim();
+      const folder = document.getElementById('itemFolder').value;
+      const type = document.getElementById('itemType').value;
+      const desc = document.getElementById('itemDesc').value.trim();
+      const tags = document.getElementById('itemTags').value.split(',').map(t => t.trim()).filter(Boolean);
+
+      if (currentSourceTab === 'local' && !editId && !selectedLocalFile) {
+        alert('Silakan pilih file lokal terlebih dahulu.');
+        return;
+      }
+
+      if (currentSourceTab === 'local' && selectedLocalFile) {
+        await saveFileToDB(id, selectedLocalFile, selectedLocalFile.name, selectedLocalFile.type);
+      }
+
+      const newItem = {
+        id,
+        title,
+        folder,
+        type,
+        source: currentSourceTab,
+        url: currentSourceTab === 'url' ? document.getElementById('itemUrl').value.trim() : '',
+        content: currentSourceTab === 'note' ? document.getElementById('itemNoteContent').value : '',
+        desc,
+        tags,
+        createdAt: editId ? (items.find(i => i.id === editId)?.createdAt || new Date().toISOString()) : new Date().toISOString()
+      };
+
+      if (editId) {
+        items = items.map(i => i.id === editId ? newItem : i);
+      } else {
+        items.unshift(newItem);
+      }
+
+      saveState();
+      renderFolders();
+      renderItems();
+      document.getElementById('addModal').classList.remove('open');
+    };
+
+    async function deleteItem(id) {
+      if (!confirm('Hapus arsip ini dari Azkia Space?')) return;
+      const target = items.find(i => i.id === id);
+      if (target && target.source === 'local') {
+        await deleteFileFromDB(id);
+      }
+      items = items.filter(i => i.id !== id);
+      saveState();
+      renderFolders();
+      renderItems();
+    }
+
+    // --- Add Folder ---
+    document.getElementById('btnAddFolder').onclick = () => {
+      const name = prompt('Nama folder baru:');
+      if (!name || !name.trim()) return;
+      const icon = prompt('Ikon emoji untuk folder ini (contoh: 📁, 🎓, 💡):', '📁') || '📁';
+      folders.push({ id: 'folder-' + Date.now(), name: name.trim(), icon: icon.trim() });
+      saveState();
+      renderFolders();
+    };
+
+    // --- Search & Type Filter ---
+    document.getElementById('searchInput').oninput = (e) => {
+      searchQuery = e.target.value;
+      renderItems();
+    };
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.onclick = () => {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeType = pill.dataset.type;
+        renderItems();
+      };
+    });
+
+    // --- Theme Customizer Events ---
+    document.getElementById('btnOpenTheme').onclick = () => {
+      document.getElementById('wallpaperUrlInput').value = theme.wallpaper.startsWith('data:') ? '' : theme.wallpaper;
+      document.getElementById('themeModal').classList.add('open');
+    };
+
+    document.getElementById('btnLightMode').onclick = () => { theme.dark = false; theme.bg = '#f8fafc'; applyTheme(); };
+    document.getElementById('btnDarkMode').onclick = () => { theme.dark = true; theme.bg = '#0b1120'; applyTheme(); };
+
+    document.querySelectorAll('[data-accent]').forEach(btn => {
+      btn.onclick = () => { theme.accent = btn.dataset.accent; applyTheme(); };
+    });
+    document.getElementById('accentPicker').oninput = (e) => { theme.accent = e.target.value; applyTheme(); };
+
+    document.querySelectorAll('[data-bg]').forEach(btn => {
+      btn.onclick = () => {
+        theme.bg = btn.dataset.bg;
+        theme.dark = (theme.bg === '#0b1120');
+        applyTheme();
+      };
+    });
+    document.getElementById('bgPicker').oninput = (e) => { theme.bg = e.target.value; applyTheme(); };
+
+    document.getElementById('wallpaperUrlInput').onchange = (e) => {
+      theme.wallpaper = e.target.value.trim();
+      applyTheme();
+    };
+
+    document.getElementById('btnUploadWallpaper').onclick = () => document.getElementById('wallpaperFileInput').click();
+    document.getElementById('wallpaperFileInput').onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        theme.wallpaper = reader.result;
+        applyTheme();
+      };
+      reader.readAsDataURL(file);
+    };
+
+    document.getElementById('btnRemoveWallpaper').onclick = () => {
+      theme.wallpaper = '';
+      document.getElementById('wallpaperUrlInput').value = '';
+      applyTheme();
+    };
+
+    document.getElementById('blurRange').oninput = (e) => {
+      theme.blur = e.target.value;
+      applyTheme();
+    };
+
+    // --- Export / Import JSON ---
+    document.getElementById('btnExport').onclick = () => {
+      const payload = { app: 'Azkia Space', exportedAt: new Date().toISOString(), folders, items, theme };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `azkia-space-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById('btnImport').onclick = () => document.getElementById('importFileInput').click();
+    document.getElementById('importFileInput').onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.folders) folders = data.folders;
+          if (data.items) items = data.items;
+          if (data.theme) theme = data.theme;
+          saveState();
+          applyTheme();
+          renderFolders();
+          renderItems();
+          alert('Data Azkia Space berhasil dipulihkan!');
+        } catch {
+          alert('Format file JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // --- Modal Close & Mobile Menu ---
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.onclick = () => document.getElementById(btn.dataset.close).classList.remove('open');
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(bg => {
+      bg.onclick = (e) => { if (e.target === bg) bg.classList.remove('open'); };
+    });
+
+    document.getElementById('btnMobileMenu').onclick = () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    };
+
+    // Init
+    applyTheme();
+    renderFolders();
+    renderItems();
+    updateStorageInfo();
+  </script>
+</body>
+</html>
