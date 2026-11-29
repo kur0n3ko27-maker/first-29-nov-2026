@@ -3,38 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azkia Space — Arsip Pribadi</title>
+  <title>Azkia (@azkiaspace) / Arsip Pribadi</title>
   <style>
     :root {
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --bg-color: #f8fafc;
-      --card-bg: rgba(255, 255, 255, 0.88);
-      --sidebar-bg: rgba(255, 255, 255, 0.92);
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border-color: rgba(148, 163, 184, 0.25);
+      --accent: #1d9bf0;
+      --accent-hover: #1a8cd8;
+      --bg-color: #ffffff;
+      --surface-bg: rgba(255, 255, 255, 0.9);
+      --surface-hover: rgba(15, 20, 25, 0.04);
+      --text-main: #0f1419;
+      --text-muted: #536471;
+      --border-color: #eff3f4;
       --bg-image: none;
       --bg-blur: 0px;
-      --card-opacity: 0.88;
-      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
     }
 
     body.dark {
-      --bg-color: #0b1120;
-      --card-bg: rgba(30, 41, 59, 0.85);
-      --sidebar-bg: rgba(15, 23, 42, 0.9);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border-color: rgba(148, 163, 184, 0.16);
-      --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.35);
+      --bg-color: #000000;
+      --surface-bg: rgba(0, 0, 0, 0.88);
+      --surface-hover: rgba(231, 233, 234, 0.06);
+      --text-main: #e7e9ea;
+      --text-muted: #71767b;
+      --border-color: #2f3336;
+    }
+
+    body.dim {
+      --bg-color: #15202b;
+      --surface-bg: rgba(21, 32, 43, 0.9);
+      --surface-hover: rgba(247, 249, 249, 0.06);
+      --text-main: #f7f9f9;
+      --text-muted: #8b98a5;
+      --border-color: #38444d;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
@@ -42,12 +48,11 @@
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
+      justify-content: center;
       position: relative;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Layer Wallpaper / Background */
     #wallpaper-layer {
       position: fixed;
       inset: -20px;
@@ -57,14 +62,13 @@
       filter: blur(var(--bg-blur));
       z-index: -2;
       pointer-events: none;
-      transition: filter 0.2s ease;
     }
 
     #wallpaper-overlay {
       position: fixed;
       inset: 0;
       background: var(--bg-color);
-      opacity: 0.35;
+      opacity: 0.78;
       z-index: -1;
       pointer-events: none;
       display: none;
@@ -74,469 +78,670 @@
       display: block;
     }
 
-    /* Sidebar */
-    aside {
-      width: 270px;
-      background: var(--sidebar-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-right: 1px solid var(--border-color);
-      padding: 24px 16px;
+    /* 3-Column Twitter Layout */
+    .layout-container {
+      display: flex;
+      width: 100%;
+      max-width: 1265px;
+      min-height: 100vh;
+    }
+
+    /* Left Navigation Sidebar */
+    .left-sidebar {
+      width: 265px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      height: 100vh;
       position: sticky;
       top: 0;
-      z-index: 20;
-      transition: transform 0.25s ease;
+      height: 100vh;
+      border-right: 1px solid var(--border-color);
+      background: var(--surface-bg);
+      backdrop-filter: blur(12px);
     }
 
-    .brand {
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .brand-icon:hover {
+      background: var(--surface-hover);
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 9999px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: background 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-hover);
+    }
+
+    .nav-item.active {
+      font-weight: 700;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .nav-folder-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      max-height: calc(100vh - 360px);
+      overflow-y: auto;
+    }
+
+    .nav-folder-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 16px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .folder-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-radius: 9999px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .folder-nav-item:hover {
+      background: var(--surface-hover);
+    }
+
+    .folder-nav-item.active {
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .folder-del-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 12px;
+      opacity: 0;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+
+    .folder-nav-item:hover .folder-del-btn {
+      opacity: 1;
+    }
+
+    .folder-del-btn:hover {
+      color: #f4212e;
+      background: rgba(244, 33, 46, 0.12);
+    }
+
+    .tweet-cta-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 9999px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 4px 12px rgba(29, 155, 240, 0.25);
+      transition: background 0.15s ease;
+    }
+
+    .tweet-cta-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .mini-profile {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 0 8px 20px;
-      border-bottom: 1px solid var(--border-color);
-      margin-bottom: 16px;
+      padding: 10px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
     }
 
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+    .mini-profile:hover {
+      background: var(--surface-hover);
+    }
+
+    .avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       background: var(--accent);
       color: #fff;
       display: grid;
       place-items: center;
       font-weight: 700;
-      font-size: 16px;
+      object-fit: cover;
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .nav-section-title {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      padding: 8px 10px 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .add-folder-btn {
-      background: none;
-      border: none;
-      color: var(--accent);
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
-    .add-folder-btn:hover {
-      background: rgba(125, 125, 125, 0.12);
-    }
-
-    .folder-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      max-height: calc(100vh - 300px);
-      overflow-y: auto;
-    }
-
-    .folder-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 14px;
-      color: var(--text-main);
-      transition: background 0.15s ease;
-    }
-
-    .folder-item:hover {
-      background: rgba(125, 125, 125, 0.1);
-    }
-
-    .folder-item.active {
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 500;
-    }
-
-    .folder-item.active .folder-count {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-    }
-
-    .folder-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .folder-count {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 99px;
-      background: rgba(125, 125, 125, 0.12);
-      color: var(--text-muted);
-    }
-
-    .sidebar-footer {
-      border-top: 1px solid var(--border-color);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .storage-box {
-      font-size: 12px;
-      color: var(--text-muted);
-      background: rgba(125, 125, 125, 0.08);
-      padding: 10px 12px;
-      border-radius: 10px;
-    }
-
-    .storage-bar {
-      height: 5px;
-      background: rgba(125, 125, 125, 0.2);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .storage-fill {
-      height: 100%;
-      background: var(--accent);
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-
-    .backup-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    /* Main Content */
-    main {
+    /* Center Timeline Column */
+    .center-feed {
       flex: 1;
-      padding: 28px 32px;
-      max-width: 1400px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 16px;
-    }
-
-    .page-heading h1 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .page-heading p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 9px 15px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      border: 1px solid var(--border-color);
-      background: var(--card-bg);
-      color: var(--text-main);
+      max-width: 620px;
+      border-right: 1px solid var(--border-color);
+      background: var(--surface-bg);
       backdrop-filter: blur(12px);
-      transition: all 0.15s ease;
+      min-height: 100vh;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    .btn-danger {
-      color: #ef4444;
-    }
-
-    .btn-danger:hover {
-      background: rgba(239, 68, 68, 0.1);
-      border-color: #ef4444;
-    }
-
-    /* Search & Filter Bar */
-    .controls-bar {
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: var(--surface-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 16px;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 22px;
     }
 
-    .search-box {
-      flex: 1;
-      min-width: 220px;
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .header-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Twitter Profile Header */
+    .profile-banner {
+      height: 190px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      background-size: cover;
+      background-position: center;
       position: relative;
     }
 
-    .search-box input {
-      width: 100%;
-      padding: 10px 14px 10px 38px;
-      border-radius: 11px;
-      border: 1px solid var(--border-color);
-      background: var(--card-bg);
-      color: var(--text-main);
-      font-size: 14px;
-      backdrop-filter: blur(12px);
-      outline: none;
+    .profile-info-box {
+      padding: 12px 16px 16px;
+      position: relative;
     }
 
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .type-filters {
+    .profile-avatar-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: -68px;
+      margin-bottom: 12px;
     }
 
-    .filter-pill {
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      background: var(--card-bg);
-      color: var(--text-muted);
-      font-size: 13px;
-      cursor: pointer;
-      backdrop-filter: blur(12px);
-    }
-
-    .filter-pill.active {
+    .profile-avatar-lg {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 4px solid var(--bg-color);
       background: var(--accent);
       color: #fff;
-      border-color: var(--accent);
-      font-weight: 500;
-    }
-
-    /* Archive Grid */
-    .archive-grid {
+      font-size: 42px;
+      font-weight: 800;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-      gap: 16px;
+      place-items: center;
+      object-fit: cover;
     }
 
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    .btn-outline-pill {
+      padding: 8px 16px;
+      border-radius: 9999px;
       border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: background 0.15s ease;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
+    .btn-outline-pill:hover {
+      background: var(--surface-hover);
     }
 
-    .card-top {
+    .profile-name {
+      font-size: 20px;
+      font-weight: 800;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .badge-type {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 7px;
-      background: rgba(125, 125, 125, 0.12);
-      color: var(--accent);
-      display: inline-flex;
       align-items: center;
       gap: 5px;
     }
 
-    .badge-source {
-      font-size: 10.5px;
+    .verified-badge {
+      color: var(--accent);
+      font-size: 17px;
+    }
+
+    .profile-handle {
+      font-size: 14.5px;
       color: var(--text-muted);
-      background: rgba(125, 125, 125, 0.1);
-      padding: 3px 7px;
-      border-radius: 6px;
+      margin-bottom: 10px;
     }
 
-    .card-title {
-      font-size: 15.5px;
-      font-weight: 600;
-      line-height: 1.4;
-      margin-top: 8px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .profile-bio {
+      font-size: 15px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
     }
 
-    .card-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-top: 6px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-tags {
+    .profile-meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 10px;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
-    .tag {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(125, 125, 125, 0.1);
+    .profile-stats-row {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
       color: var(--text-muted);
     }
 
-    .card-footer {
+    .profile-stats-row strong {
+      color: var(--text-main);
+    }
+
+    /* Twitter Tabs */
+    .feed-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      overflow-x: auto;
+    }
+
+    .feed-tab {
+      flex: 1;
+      text-align: center;
+      padding: 14px 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .feed-tab:hover {
+      background: var(--surface-hover);
+    }
+
+    .feed-tab.active {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .feed-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    /* Quick Composer Box ("Apa yang mau diarsipkan?") */
+    .quick-composer {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      gap: 12px;
+    }
+
+    .composer-body {
+      flex: 1;
+    }
+
+    .composer-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 17px;
+      resize: none;
+      outline: none;
+      min-height: 52px;
+      line-height: 1.4;
+    }
+
+    .composer-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-top: 10px;
       border-top: 1px solid var(--border-color);
-      font-size: 11.5px;
-      color: var(--text-muted);
+      margin-top: 6px;
     }
 
-    .card-actions {
+    .composer-tools {
       display: flex;
       gap: 4px;
     }
 
-    .icon-btn {
+    .tool-icon-btn {
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: var(--accent);
+      font-size: 17px;
+      padding: 7px;
+      border-radius: 50%;
       cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 6px;
-      font-size: 13px;
     }
 
-    .icon-btn:hover {
-      background: rgba(125, 125, 125, 0.15);
+    .tool-icon-btn:hover {
+      background: rgba(29, 155, 240, 0.12);
+    }
+
+    .btn-post-sm {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-post-sm:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Tweet / Archive Post Card */
+    .tweet-card {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .tweet-card:hover {
+      background: var(--surface-hover);
+    }
+
+    .tweet-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pinned-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tweet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tweet-author-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14.5px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .tweet-name {
+      font-weight: 700;
       color: var(--text-main);
     }
 
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 64px 20px;
-      background: var(--card-bg);
-      border: 1px dashed var(--border-color);
+    .tweet-meta {
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .tweet-text {
+      font-size: 15px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+
+    .tweet-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hashtag {
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    /* Attachment Card inside Tweet */
+    .attachment-box {
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: rgba(125, 125, 125, 0.04);
+    }
+
+    .attachment-info {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .attachment-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(29, 155, 240, 0.14);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .attachment-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .attachment-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tweet-actions {
+      display: flex;
+      justify-content: space-between;
+      max-width: 420px;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .tweet-action-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: 9999px;
+      transition: all 0.15s ease;
+    }
+
+    .tweet-action-btn:hover {
+      background: rgba(29, 155, 240, 0.1);
+      color: var(--accent);
+    }
+
+    .tweet-action-btn.liked {
+      color: #f91880;
+    }
+
+    .tweet-action-btn.del:hover {
+      background: rgba(244, 33, 46, 0.1);
+      color: #f4212e;
+    }
+
+    /* Right Sidebar (Search, Trends/Tags, Custom Widgets) */
+    .right-sidebar {
+      width: 340px;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .search-pill {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-pill input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background: rgba(125, 125, 125, 0.1);
+      color: var(--text-main);
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    .search-pill input:focus {
+      background: var(--bg-color);
+      border-color: var(--accent);
+    }
+
+    .search-pill span {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .side-box {
+      background: rgba(125, 125, 125, 0.06);
+      border: 1px solid var(--border-color);
       border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .side-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .side-box-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .trend-item {
+      padding: 8px 0;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .trend-item:last-child {
+      border-bottom: none;
+    }
+
+    .trend-tag {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .trend-count {
+      font-size: 12px;
       color: var(--text-muted);
     }
 
@@ -544,13 +749,13 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(91, 112, 131, 0.45);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-backdrop.open {
@@ -558,20 +763,20 @@
     }
 
     .modal {
-      background: var(--sidebar-bg);
+      background: var(--bg-color);
       color: var(--text-main);
       border: 1px solid var(--border-color);
       border-radius: 16px;
       width: 100%;
-      max-width: 560px;
+      max-width: 550px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      padding: 20px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
     }
 
     .modal.modal-lg {
-      max-width: 920px;
+      max-width: 900px;
       height: 88vh;
       display: flex;
       flex-direction: column;
@@ -581,24 +786,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border-color);
-      margin-bottom: 18px;
-    }
-
-    .modal-header h2 {
-      font-size: 18px;
-      font-weight: 700;
+      margin-bottom: 16px;
     }
 
     .close-modal {
       background: none;
       border: none;
-      font-size: 20px;
+      font-size: 19px;
       cursor: pointer;
-      color: var(--text-muted);
-      padding: 2px 8px;
-      border-radius: 8px;
+      color: var(--text-main);
+      padding: 4px 8px;
+      border-radius: 50%;
     }
 
     .form-group {
@@ -608,7 +808,7 @@
     .form-group label {
       display: block;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       margin-bottom: 6px;
     }
 
@@ -631,18 +831,17 @@
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .source-tab {
-      padding: 9px;
+      padding: 8px;
       text-align: center;
-      border-radius: 10px;
+      border-radius: 9999px;
       border: 1px solid var(--border-color);
-      background: rgba(125, 125, 125, 0.05);
       cursor: pointer;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .source-tab.active {
@@ -653,26 +852,22 @@
 
     .dropzone {
       border: 2px dashed var(--border-color);
-      border-radius: 12px;
-      padding: 24px 16px;
+      border-radius: 14px;
+      padding: 22px 16px;
       text-align: center;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .dropzone:hover, .dropzone.dragover {
+    .dropzone:hover {
       border-color: var(--accent);
-      background: rgba(37, 99, 235, 0.06);
     }
 
-    /* Viewer Area */
     .viewer-body {
       flex: 1;
       overflow: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      min-height: 300px;
     }
 
     .viewer-frame {
@@ -686,49 +881,66 @@
 
     .viewer-note {
       white-space: pre-wrap;
-      line-height: 1.7;
-      font-size: 14.5px;
+      line-height: 1.65;
+      font-size: 15px;
       padding: 16px;
-      background: rgba(125, 125, 125, 0.06);
-      border-radius: 10px;
+      background: rgba(125, 125, 125, 0.07);
+      border-radius: 12px;
     }
 
-    /* Theme Customizer */
     .swatch-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
     }
 
     .swatch {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
     }
 
-    .swatch.active {
-      border-color: var(--text-main);
-      transform: scale(1.1);
+    .mobile-bottom-bar {
+      display: none;
     }
 
-    @media (max-width: 820px) {
-      aside {
+    @media (max-width: 1080px) {
+      .right-sidebar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .left-sidebar {
+        display: none;
+      }
+      .center-feed {
+        max-width: 100%;
+        border-right: none;
+        padding-bottom: 64px;
+      }
+      .mobile-bottom-bar {
         position: fixed;
+        bottom: 0;
         left: 0;
-        top: 0;
-        transform: translateX(-100%);
+        right: 0;
+        background: var(--surface-bg);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-around;
+        padding: 10px 0;
+        z-index: 40;
       }
-      aside.open {
-        transform: translateX(0);
-      }
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-      main {
-        padding: 20px 16px;
+      .mobile-bottom-bar button {
+        background: none;
+        border: none;
+        font-size: 20px;
+        color: var(--text-main);
+        cursor: pointer;
       }
     }
   </style>
@@ -737,83 +949,223 @@
   <div id="wallpaper-layer"></div>
   <div id="wallpaper-overlay"></div>
 
-  <!-- Sidebar -->
-  <aside id="sidebar">
-    <div>
-      <div class="brand">
-        <div class="brand-logo">A</div>
-        <div>
-          <div class="brand-title">Azkia Space</div>
-          <div class="brand-sub">Personal Archive & Vault</div>
+  <div class="layout-container">
+    <!-- Left Sidebar (Twitter Menu) -->
+    <aside class="left-sidebar">
+      <div>
+        <div class="brand-icon" id="btnLogoHome" title="Azkia Space">𝕏</div>
+
+        <ul class="nav-menu">
+          <li class="nav-item active" id="navProfileFeed">
+            <span class="nav-item-left"><span>🏠</span> <span>Beranda & Profil</span></span>
+          </li>
+          <li class="nav-item" id="navBookmarks">
+            <span class="nav-item-left"><span>🔖</span> <span>Favorit (Disukai)</span></span>
+          </li>
+          <li class="nav-item" id="navThemeSide">
+            <span class="nav-item-left"><span>🎨</span> <span>Tampilan & Warna</span></span>
+          </li>
+        </ul>
+
+        <div class="nav-folder-section">
+          <div class="nav-folder-header">
+            <span>Daftar / Folder</span>
+            <button id="btnAddFolder" style="background:none; border:none; color:var(--accent); font-weight:800; font-size:17px; cursor:pointer;" title="Tambah Folder">+</button>
+          </div>
+          <div id="sidebarFolderList"></div>
+        </div>
+
+        <button class="tweet-cta-btn" id="btnOpenPostModal">+ Posting Arsip</button>
+      </div>
+
+      <div>
+        <div style="font-size:11.5px; color:var(--text-muted); padding:0 12px 8px; display:flex; justify-content:space-between;">
+          <span>Memori Lokal</span>
+          <span id="storageText">...</span>
+        </div>
+        <div style="display:flex; gap:6px; padding:0 8px 10px;">
+          <button class="btn-outline-pill" id="btnExport" style="flex:1; padding:5px 8px; font-size:12px;">Export</button>
+          <button class="btn-outline-pill" id="btnImport" style="flex:1; padding:5px 8px; font-size:12px;">Import</button>
+          <input type="file" id="importFileInput" accept=".json" hidden />
+        </div>
+        <div class="mini-profile" id="btnMiniProfile">
+          <img id="miniAvatarImg" class="avatar-sm" style="display:none;" />
+          <div id="miniAvatarFallback" class="avatar-sm">A</div>
+          <div style="overflow:hidden;">
+            <div id="miniName" style="font-weight:700; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Azkia</div>
+            <div id="miniHandle" style="font-size:13px; color:var(--text-muted);">@azkiaspace</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Feed Column -->
+    <main class="center-feed">
+      <div class="sticky-header">
+        <div class="header-left">
+          <button id="btnBackAll" style="display:none; background:none; border:none; color:var(--text-main); font-size:18px; cursor:pointer;">←</button>
+          <div>
+            <div class="header-title" id="topHeaderTitle">Azkia</div>
+            <div class="header-sub" id="topHeaderSub">0 Arsip</div>
+          </div>
+        </div>
+        <button class="btn-outline-pill" id="btnHeaderTheme" style="padding:6px 12px; font-size:13px;">🎨 Tema</button>
+      </div>
+
+      <!-- Profile Header (Tampil saat di Beranda/Profil) -->
+      <div id="profileHeaderSection">
+        <div class="profile-banner" id="profileBanner"></div>
+        <div class="profile-info-box">
+          <div class="profile-avatar-row">
+            <img id="profileAvatarImg" class="profile-avatar-lg" style="display:none;" />
+            <div id="profileAvatarFallback" class="profile-avatar-lg">A</div>
+            <button class="btn-outline-pill" id="btnEditProfile">Edit profil</button>
+          </div>
+
+          <div class="profile-name">
+            <span id="dispName">Azkia</span>
+            <span class="verified-badge" title="Private Vault">✔</span>
+          </div>
+          <div class="profile-handle" id="dispHandle">@azkiaspace</div>
+          <div class="profile-bio" id="dispBio">Arsip pribadi PDF kuliah, catatan penting, bacaan, dan tautan favorit ✨</div>
+
+          <div class="profile-meta-row">
+            <span id="dispLocation">📍 Surabaya, Indonesia</span>
+            <span id="dispLinkWrap" style="display:none;">🔗 <a id="dispLink" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;"></a></span>
+            <span>📅 Ruang Arsip Pribadi</span>
+          </div>
+
+          <div class="profile-stats-row">
+            <span><strong id="statTotalPosts">0</strong> Arsip</span>
+            <span><strong id="statTotalFolders">0</strong> Folder</span>
+            <span><strong id="statTotalLiked">0</strong> Favorit</span>
+          </div>
         </div>
       </div>
 
-      <div class="nav-section-title">
-        <span>Folder Arsip</span>
-        <button class="add-folder-btn" id="btnAddFolder" title="Tambah Folder Baru">+</button>
+      <!-- Feed Filter Tabs -->
+      <div class="feed-tabs" id="feedTabs">
+        <div class="feed-tab active" data-tab="all">Semua</div>
+        <div class="feed-tab" data-tab="pdf">PDF & Dokumen</div>
+        <div class="feed-tab" data-tab="image">Media & Gambar</div>
+        <div class="feed-tab" data-tab="link">Tautan</div>
+        <div class="feed-tab" data-tab="note">Catatan</div>
       </div>
-      <ul class="folder-list" id="folderList"></ul>
-    </div>
 
-    <div class="sidebar-footer">
-      <div class="storage-box">
-        <div style="display:flex; justify-content:space-between;">
-          <span>Penyimpanan Lokal</span>
-          <span id="storageText">Menghitung...</span>
-        </div>
-        <div class="storage-bar">
-          <div class="storage-fill" id="storageFill"></div>
-        </div>
-      </div>
-      <div class="backup-row">
-        <button class="btn btn-sm" id="btnExport">Export JSON</button>
-        <button class="btn btn-sm" id="btnImport">Import JSON</button>
-        <input type="file" id="importFileInput" accept=".json" hidden />
-      </div>
-    </div>
-  </aside>
-
-  <!-- Main Content -->
-  <main>
-    <div class="topbar">
-      <div class="topbar-left">
-        <button class="mobile-menu-btn" id="btnMobileMenu">☰</button>
-        <div class="page-heading">
-          <h1 id="currentFolderTitle">Semua Arsip</h1>
-          <p id="archiveStats">0 item tersimpan</p>
+      <!-- Quick Tweet / Archive Composer -->
+      <div class="quick-composer">
+        <img id="compAvatarImg" class="avatar-sm" style="display:none;" />
+        <div id="compAvatarFallback" class="avatar-sm">A</div>
+        <div class="composer-body">
+          <textarea class="composer-input" id="quickNoteInput" placeholder="Tulis catatan cepat atau tempel link untuk diarsipkan..."></textarea>
+          <div class="composer-footer">
+            <div class="composer-tools">
+              <button type="button" class="tool-icon-btn" id="btnQuickPdf" title="Upload PDF / File Lokal">📄</button>
+              <button type="button" class="tool-icon-btn" id="btnQuickImg" title="Upload Gambar">🖼️</button>
+              <button type="button" class="tool-icon-btn" id="btnQuickLink" title="Simpan Link Google Drive / Web">🔗</button>
+            </div>
+            <button type="button" class="btn-post-sm" id="btnQuickPost">Arsipkan</button>
+          </div>
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <button class="btn" id="btnOpenTheme">🎨 Tampilan</button>
-        <button class="btn btn-primary" id="btnOpenAdd">+ Tambah Arsip</button>
-      </div>
-    </div>
+      <!-- Timeline Feed -->
+      <div id="timelineFeed"></div>
+    </main>
 
-    <div class="controls-bar">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Cari judul, catatan, atau tag..." />
+    <!-- Right Sidebar (Search, Hashtags, Custom Pinned Card) -->
+    <aside class="right-sidebar">
+      <div class="search-pill">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari di Azkia Space" />
       </div>
-      <div class="type-filters" id="typeFilters">
-        <button class="filter-pill active" data-type="all">Semua</button>
-        <button class="filter-pill" data-type="pdf">PDF</button>
-        <button class="filter-pill" data-type="image">Gambar</button>
-        <button class="filter-pill" data-type="link">Link / Web</button>
-        <button class="filter-pill" data-type="note">Catatan</button>
-        <button class="filter-pill" data-type="media">Audio / Video</button>
+
+      <div class="side-box">
+        <div class="side-box-header">
+          <div class="side-box-title">📌 Catatan Papan</div>
+          <button id="btnEditBoard" style="background:none; border:none; color:var(--accent); font-size:13px; font-weight:700; cursor:pointer;">Edit</button>
+        </div>
+        <div id="sideBoardContent" style="font-size:14px; line-height:1.5; color:var(--text-main); white-space:pre-wrap;">Target semester ini: rapiin semua modul PDF & catatan kuliah di sini!</div>
       </div>
-    </div>
 
-    <div class="archive-grid" id="archiveGrid"></div>
-  </main>
+      <div class="side-box">
+        <div class="side-box-header">
+          <div class="side-box-title">Topik & Tagar</div>
+        </div>
+        <div id="trendingTagsList"></div>
+      </div>
+    </aside>
+  </div>
 
-  <!-- Modal Tambah / Edit Arsip -->
-  <div class="modal-backdrop" id="addModal">
+  <!-- Mobile Bottom Bar -->
+  <div class="mobile-bottom-bar">
+    <button id="mobHome" title="Beranda">🏠</button>
+    <button id="mobFav" title="Favorit">🔖</button>
+    <button id="mobAdd" title="Posting Arsip" style="color:var(--accent); font-weight:800;">➕</button>
+    <button id="mobFolder" title="Folder">📁</button>
+    <button id="mobTheme" title="Tema">🎨</button>
+  </div>
+
+  <!-- Modal Edit Profil Twitter -->
+  <div class="modal-backdrop" id="editProfileModal">
     <div class="modal">
       <div class="modal-header">
-        <h2 id="addModalTitle">Tambah ke Azkia Space</h2>
-        <button class="close-modal" data-close="addModal">✕</button>
+        <h2 style="font-size:18px; font-weight:800;">Edit Profil</h2>
+        <button class="close-modal" data-close="editProfileModal">✕</button>
+      </div>
+      <form id="profileForm">
+        <div class="form-group">
+          <label>Banner Sampul (URL atau Upload)</label>
+          <input type="url" class="form-control" id="inpBannerUrl" placeholder="https://..." style="margin-bottom:6px;" />
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-outline-pill" id="btnUploadBanner" style="font-size:12px; padding:5px 12px;">Upload Sampul</button>
+            <button type="button" class="btn-outline-pill" id="btnResetBanner" style="font-size:12px; padding:5px 12px;">Reset</button>
+            <input type="file" id="bannerFileInput" accept="image/*" hidden />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Foto Profil (URL atau Upload)</label>
+          <input type="url" class="form-control" id="inpAvatarUrl" placeholder="https://..." style="margin-bottom:6px;" />
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-outline-pill" id="btnUploadAvatar" style="font-size:12px; padding:5px 12px;">Upload Foto</button>
+            <button type="button" class="btn-outline-pill" id="btnResetAvatar" style="font-size:12px; padding:5px 12px;">Reset</button>
+            <input type="file" id="avatarFileInput" accept="image/*" hidden />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nama Tampilan</label>
+          <input type="text" class="form-control" id="inpName" required />
+        </div>
+        <div class="form-group">
+          <label>Username (@handle)</label>
+          <input type="text" class="form-control" id="inpHandle" required />
+        </div>
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea class="form-control" id="inpBio" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Lokasi</label>
+          <input type="text" class="form-control" id="inpLocation" />
+        </div>
+        <div class="form-group">
+          <label>Tautan Bio (Opsional)</label>
+          <input type="url" class="form-control" id="inpLink" placeholder="https://..." />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn-outline-pill" data-close="editProfileModal">Batal</button>
+          <button type="submit" class="btn-post-sm">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Posting / Edit Arsip -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="postModalTitle" style="font-size:18px; font-weight:800;">Arsip Baru</h2>
+        <button class="close-modal" data-close="postModal">✕</button>
       </div>
 
       <form id="archiveForm">
@@ -822,86 +1174,72 @@
         <div class="source-tabs">
           <div class="source-tab active" data-source="local">📁 File Lokal</div>
           <div class="source-tab" data-source="url">🔗 Link / GDrive</div>
-          <div class="source-tab" data-source="note">📝 Catatan Teks</div>
+          <div class="source-tab" data-source="note">📝 Catatan</div>
         </div>
 
-        <!-- Panel File Lokal -->
         <div id="panelLocal" class="form-group">
           <div class="dropzone" id="dropzone">
-            <div style="font-size: 26px; margin-bottom: 6px;">📄</div>
-            <div id="dropzoneText" style="font-size: 13.5px; font-weight: 500;">
-              Klik atau tarik file ke sini (PDF, Gambar, Audio, Video, Teks)
-            </div>
-            <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;">
-              Tersimpan langsung di browser perangkat ini (bisa dibuka offline)
-            </div>
+            <div style="font-size:24px; margin-bottom:4px;">📄</div>
+            <div id="dropzoneText" style="font-size:13.5px; font-weight:600;">Klik atau tarik file ke sini (PDF, Gambar, Audio, Video)</div>
             <input type="file" id="localFileInput" hidden />
           </div>
         </div>
 
-        <!-- Panel URL / Google Drive -->
         <div id="panelUrl" class="form-group" style="display:none;">
           <label>Tautan URL / Google Drive</label>
           <input type="url" class="form-control" id="itemUrl" placeholder="https://drive.google.com/file/d/.../view" />
         </div>
 
-        <!-- Panel Catatan -->
-        <div id="panelNote" class="form-group" style="display:none;">
-          <label>Isi Catatan</label>
-          <textarea class="form-control" id="itemNoteContent" rows="5" placeholder="Tulis ringkasan materi, kutipan, atau catatan penting..."></textarea>
-        </div>
-
         <div class="form-group">
-          <label>Judul Arsip *</label>
+          <label>Judul / Caption Utama *</label>
           <input type="text" class="form-control" id="itemTitle" required placeholder="Contoh: Modul Kalkulus Integral" />
         </div>
 
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="form-group">
+          <label>Isi Catatan / Keterangan</label>
+          <textarea class="form-control" id="itemContent" rows="3" placeholder="Tulis deskripsi atau isi catatan..."></textarea>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div class="form-group">
-            <label>Folder</label>
+            <label>Folder / Daftar</label>
             <select class="form-control" id="itemFolder"></select>
           </div>
           <div class="form-group">
-            <label>Jenis Konten</label>
+            <label>Kategori Tab</label>
             <select class="form-control" id="itemType">
-              <option value="pdf">PDF / Dokumen</option>
-              <option value="image">Gambar</option>
-              <option value="link">Link / Artikel</option>
+              <option value="pdf">PDF & Dokumen</option>
+              <option value="image">Media & Gambar</option>
+              <option value="link">Tautan</option>
               <option value="note">Catatan</option>
-              <option value="media">Audio / Video</option>
             </select>
           </div>
         </div>
 
         <div class="form-group">
-          <label>Deskripsi Singkat</label>
-          <input type="text" class="form-control" id="itemDesc" placeholder="Keterangan tambahan (opsional)" />
+          <label>Tagar (pisahkan dengan koma)</label>
+          <input type="text" class="form-control" id="itemTags" placeholder="kalkulus, kuliah, penting" />
         </div>
 
-        <div class="form-group">
-          <label>Tag (pisahkan dengan koma)</label>
-          <input type="text" class="form-control" id="itemTags" placeholder="kalkulus, semester 1, penting" />
-        </div>
-
-        <div style="display:flex; justify-content:flex-end; gap: 8px; margin-top: 18px;">
-          <button type="button" class="btn" data-close="addModal">Batal</button>
-          <button type="submit" class="btn btn-primary">Simpan Arsip</button>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn-outline-pill" data-close="postModal">Batal</button>
+          <button type="submit" class="btn-post-sm">Posting Arsip</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal Viewer / Pembaca -->
+  <!-- Modal Viewer -->
   <div class="modal-backdrop" id="viewerModal">
     <div class="modal modal-lg">
       <div class="modal-header">
         <div>
-          <h2 id="viewerTitle">Judul Arsip</h2>
-          <div id="viewerMeta" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
+          <h2 id="viewerTitle" style="font-size:17px; font-weight:800;">Judul</h2>
+          <div id="viewerMeta" style="font-size:12px; color:var(--text-muted);"></div>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
-          <a id="viewerExternalBtn" class="btn btn-sm" target="_blank" rel="noopener">Buka Tab Baru ↗</a>
-          <button id="viewerDownloadBtn" class="btn btn-sm btn-primary" style="display:none;">Unduh File</button>
+          <a id="viewerExternalBtn" class="btn-outline-pill" target="_blank" rel="noopener" style="font-size:12.5px; padding:6px 12px; text-decoration:none;">Buka Tab Baru ↗</a>
+          <button id="viewerDownloadBtn" class="btn-post-sm" style="display:none; font-size:12.5px;">Unduh</button>
           <button class="close-modal" data-close="viewerModal">✕</button>
         </div>
       </div>
@@ -909,71 +1247,60 @@
     </div>
   </div>
 
-  <!-- Modal Kustomisasi Tampilan -->
+  <!-- Modal Tema & Warna -->
   <div class="modal-backdrop" id="themeModal">
     <div class="modal">
       <div class="modal-header">
-        <h2>🎨 Kustomisasi Azkia Space</h2>
+        <h2 style="font-size:18px; font-weight:800;">🎨 Tampilan & Warna</h2>
         <button class="close-modal" data-close="themeModal">✕</button>
       </div>
 
       <div class="form-group">
-        <label>Mode Tema</label>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-sm" id="btnLightMode">☀️ Terang (Light)</button>
-          <button type="button" class="btn btn-sm" id="btnDarkMode">🌙 Gelap (Dark)</button>
+        <label>Latar Belakang (Ala X / Twitter)</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-outline-pill" id="modeDefault">☀️ Bawaan (Putih)</button>
+          <button type="button" class="btn-outline-pill" id="modeDim">🌌 Dim (Biru Gelap)</button>
+          <button type="button" class="btn-outline-pill" id="modeLightsOut">🌑 Lights Out (Hitam)</button>
         </div>
       </div>
 
       <div class="form-group">
-        <label>Warna Aksen Utama</label>
-        <div class="swatch-row" id="accentSwatches">
-          <button type="button" class="swatch" data-accent="#2563eb" style="background:#2563eb;"></button>
-          <button type="button" class="swatch" data-accent="#0f172a" style="background:#0f172a;"></button>
-          <button type="button" class="swatch" data-accent="#059669" style="background:#059669;"></button>
-          <button type="button" class="swatch" data-accent="#7c3aed" style="background:#7c3aed;"></button>
-          <button type="button" class="swatch" data-accent="#db2777" style="background:#db2777;"></button>
-          <button type="button" class="swatch" data-accent="#ea580c" style="background:#ea580c;"></button>
-          <input type="color" id="accentPicker" value="#2563eb" title="Pilih warna bebas" style="width:32px; height:32px; border:none; background:none; cursor:pointer;" />
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Warna Latar Belakang (Background)</label>
+        <label>Warna Aksen</label>
         <div class="swatch-row">
-          <button type="button" class="swatch" data-bg="#f8fafc" style="background:#f8fafc; border:1px solid #cbd5e1;"></button>
-          <button type="button" class="swatch" data-bg="#fdf8f6" style="background:#fdf8f6; border:1px solid #cbd5e1;"></button>
-          <button type="button" class="swatch" data-bg="#f0fdf4" style="background:#f0fdf4; border:1px solid #cbd5e1;"></button>
-          <button type="button" class="swatch" data-bg="#faf5ff" style="background:#faf5ff; border:1px solid #cbd5e1;"></button>
-          <button type="button" class="swatch" data-bg="#0b1120" style="background:#0b1120;"></button>
-          <input type="color" id="bgPicker" value="#f8fafc" title="Pilih warna background bebas" style="width:32px; height:32px; border:none; background:none; cursor:pointer;" />
+          <button type="button" class="swatch" data-accent="#1d9bf0" style="background:#1d9bf0;"></button>
+          <button type="button" class="swatch" data-accent="#ffd400" style="background:#ffd400;"></button>
+          <button type="button" class="swatch" data-accent="#f91880" style="background:#f91880;"></button>
+          <button type="button" class="swatch" data-accent="#7856ff" style="background:#7856ff;"></button>
+          <button type="button" class="swatch" data-accent="#ff7a00" style="background:#ff7a00;"></button>
+          <button type="button" class="swatch" data-accent="#00ba7c" style="background:#00ba7c;"></button>
+          <input type="color" id="accentPicker" value="#1d9bf0" style="width:32px; height:32px; border:none; background:none; cursor:pointer;" />
         </div>
       </div>
 
       <div class="form-group">
-        <label>Gambar Wallpaper (URL atau Upload Gambar)</label>
-        <input type="url" class="form-control" id="wallpaperUrlInput" placeholder="Tempel link gambar (https://...)" style="margin-bottom:8px;" />
+        <label>Wallpaper Background (URL atau Gambar)</label>
+        <input type="url" class="form-control" id="wallpaperUrlInput" placeholder="https://..." style="margin-bottom:8px;" />
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-sm" id="btnUploadWallpaper">🖼️ Pilih Gambar dari Perangkat</button>
-          <button type="button" class="btn btn-sm btn-danger" id="btnRemoveWallpaper">Hapus Wallpaper</button>
+          <button type="button" class="btn-outline-pill" id="btnUploadWallpaper" style="font-size:12.5px;">Pilih Gambar</button>
+          <button type="button" class="btn-outline-pill" id="btnRemoveWallpaper" style="font-size:12.5px; color:#f4212e;">Hapus</button>
           <input type="file" id="wallpaperFileInput" accept="image/*" hidden />
         </div>
       </div>
 
       <div class="form-group">
-        <label>Tingkat Blur Wallpaper: <span id="blurValLabel">0px</span></label>
+        <label>Blur Wallpaper: <span id="blurValLabel">0px</span></label>
         <input type="range" id="blurRange" min="0" max="20" value="0" style="width:100%;" />
       </div>
 
-      <div style="display:flex; justify-content:flex-end; margin-top: 16px;">
-        <button type="button" class="btn btn-primary" data-close="themeModal">Selesai</button>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-post-sm" data-close="themeModal">Selesai</button>
       </div>
     </div>
   </div>
 
   <script>
-    // --- IndexedDB Setup untuk File Lokal ---
-    const DB_NAME = 'AzkiaSpaceDB';
+    // --- IndexedDB ---
+    const DB_NAME = 'AzkiaSpaceTwitterDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'files';
 
@@ -1021,59 +1348,78 @@
       });
     }
 
-    // --- State & Default Data ---
+    // --- Default State ---
+    const DEFAULT_PROFILE = {
+      name: 'Azkia',
+      handle: '@azkiaspace',
+      bio: 'Arsip pribadi PDF kuliah, catatan penting, bacaan, dan tautan favorit ✨',
+      location: 'Surabaya, Indonesia',
+      link: '',
+      banner: '',
+      avatar: '',
+      boardNote: 'Target semester ini: rapiin semua modul PDF & catatan kuliah di sini!'
+    };
+
     const DEFAULT_FOLDERS = [
-      { id: 'all', name: 'Semua Arsip', icon: '🗂️', system: true },
       { id: 'kuliah', name: 'Kuliah Matematika', icon: '📐' },
-      { id: 'organisasi', name: 'Organisasi & Kepanitiaan', icon: '🏛️' },
+      { id: 'organisasi', name: 'Organisasi', icon: '🏛️' },
       { id: 'bacaan', name: 'Bacaan & Novel', icon: '📚' },
       { id: 'referensi', name: 'Catatan & Referensi', icon: '✨' }
     ];
 
     const DEFAULT_ITEMS = [
       {
-        id: 'welcome-1',
-        title: 'Selamat Datang di Azkia Space!',
+        id: 'welcome-tw-1',
+        title: 'Selamat datang di Azkia Space!',
+        content: 'Sekarang tampilan arsip pribadimu bergaya linimasa Twitter/X.\n\nKamu bisa:\n• Posting catatan cepat atau unggah PDF langsung dari kolom atas.\n• Sematkan (📌) arsip paling penting ke puncak profil.\n• Edit foto profil, banner sampul, nama, dan bio sesukamu!',
         folder: 'referensi',
         type: 'note',
         source: 'note',
-        content: 'Halo Azkia! Ini adalah ruang arsip pribadimu.\n\nKamu bisa menyimpan:\n1. File PDF, gambar, audio, atau video langsung dari perangkat (tersimpan offline di browser).\n2. Link Google Drive / artikel web (otomatis bisa dibaca langsung di dalam layar).\n3. Catatan teks & ringkasan kuliah.\n\nKlik tombol "🎨 Tampilan" di kanan atas untuk mengganti warna tema atau memasang wallpaper favoritmu!',
-        desc: 'Panduan singkat penggunaan Azkia Space',
-        tags: ['panduan', 'azkia-space'],
+        tags: ['azkiaspace', 'panduan'],
+        liked: true,
+        pinned: true,
         createdAt: new Date().toISOString()
       }
     ];
 
     const DEFAULT_THEME = {
-      dark: false,
-      accent: '#2563eb',
-      bg: '#f8fafc',
+      mode: 'default', // 'default' | 'dim' | 'dark'
+      accent: '#1d9bf0',
       wallpaper: '',
       blur: 0
     };
 
-    let folders = JSON.parse(localStorage.getItem('azkia_folders')) || DEFAULT_FOLDERS;
-    let items = JSON.parse(localStorage.getItem('azkia_items')) || DEFAULT_ITEMS;
-    let theme = JSON.parse(localStorage.getItem('azkia_theme')) || DEFAULT_THEME;
+    let profile = JSON.parse(localStorage.getItem('azkia_tw_profile')) || DEFAULT_PROFILE;
+    let folders = JSON.parse(localStorage.getItem('azkia_tw_folders')) || DEFAULT_FOLDERS;
+    let items = JSON.parse(localStorage.getItem('azkia_tw_items')) || DEFAULT_ITEMS;
+    let theme = JSON.parse(localStorage.getItem('azkia_tw_theme')) || DEFAULT_THEME;
 
-    let activeFolder = 'all';
-    let activeType = 'all';
+    // View filter: 'profile' | 'favorites' | '<folderId>'
+    let activeView = 'profile';
+    let activeTab = 'all';
     let searchQuery = '';
     let currentSourceTab = 'local';
     let selectedLocalFile = null;
     let activeObjectUrl = null;
 
-    function saveState() {
-      localStorage.setItem('azkia_folders', JSON.stringify(folders));
-      localStorage.setItem('azkia_items', JSON.stringify(items));
+    function saveAll() {
+      localStorage.setItem('azkia_tw_profile', JSON.stringify(profile));
+      localStorage.setItem('azkia_tw_folders', JSON.stringify(folders));
+      localStorage.setItem('azkia_tw_items', JSON.stringify(items));
       updateStorageInfo();
     }
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
     function applyTheme() {
-      document.body.classList.toggle('dark', theme.dark);
+      document.body.classList.remove('dark', 'dim');
+      if (theme.mode === 'dark') document.body.classList.add('dark');
+      if (theme.mode === 'dim') document.body.classList.add('dim');
+
       document.documentElement.style.setProperty('--accent', theme.accent);
       document.documentElement.style.setProperty('--accent-hover', theme.accent);
-      document.documentElement.style.setProperty('--bg-color', theme.bg);
       document.documentElement.style.setProperty('--bg-blur', theme.blur + 'px');
 
       const wpLayer = document.getElementById('wallpaper-layer');
@@ -1086,10 +1432,9 @@
       }
 
       document.getElementById('accentPicker').value = theme.accent;
-      document.getElementById('bgPicker').value = theme.bg;
       document.getElementById('blurRange').value = theme.blur;
       document.getElementById('blurValLabel').textContent = theme.blur + 'px';
-      localStorage.setItem('azkia_theme', JSON.stringify(theme));
+      localStorage.setItem('azkia_tw_theme', JSON.stringify(theme));
     }
 
     async function updateStorageInfo() {
@@ -1098,116 +1443,298 @@
           const est = await navigator.storage.estimate();
           const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
           const quotaGB = ((est.quota || 0) / (1024 * 1024 * 1024)).toFixed(1);
-          const pct = est.quota ? Math.min(100, ((est.usage / est.quota) * 100)).toFixed(1) : 0;
           document.getElementById('storageText').textContent = `${usedMB} MB / ${quotaGB} GB`;
-          document.getElementById('storageFill').style.width = pct + '%';
-        } catch (e) {
-          document.getElementById('storageText').textContent = 'Aktif';
-        }
+        } catch {}
       }
     }
 
-    // --- Render Sidebar Folders ---
-    function renderFolders() {
-      const list = document.getElementById('folderList');
+    function renderProfile() {
+      document.getElementById('dispName').textContent = profile.name;
+      document.getElementById('dispHandle').textContent = profile.handle.startsWith('@') ? profile.handle : '@' + profile.handle;
+      document.getElementById('dispBio').textContent = profile.bio || '';
+      document.getElementById('dispLocation').textContent = profile.location ? `📍 ${profile.location}` : '';
+
+      const linkWrap = document.getElementById('dispLinkWrap');
+      const linkEl = document.getElementById('dispLink');
+      if (profile.link) {
+        linkWrap.style.display = 'inline';
+        linkEl.href = profile.link;
+        linkEl.textContent = profile.link.replace(/^https?:\/\//, '');
+      } else {
+        linkWrap.style.display = 'none';
+      }
+
+      // Banner
+      const bannerEl = document.getElementById('profileBanner');
+      bannerEl.style.backgroundImage = profile.banner
+        ? `url("${profile.banner}")`
+        : `linear-gradient(135deg, ${theme.accent}, #6366f1)`;
+
+      // Avatars (Profile, Composer, Sidebar)
+      const initial = (profile.name || 'A').charAt(0).toUpperCase();
+      const avatarPairs = [
+        ['profileAvatarImg', 'profileAvatarFallback'],
+        ['compAvatarImg', 'compAvatarFallback'],
+        ['miniAvatarImg', 'miniAvatarFallback']
+      ];
+      avatarPairs.forEach(([imgId, fbId]) => {
+        const img = document.getElementById(imgId);
+        const fb = document.getElementById(fbId);
+        if (profile.avatar) {
+          img.src = profile.avatar;
+          img.style.display = 'block';
+          fb.style.display = 'none';
+        } else {
+          img.style.display = 'none';
+          fb.style.display = 'grid';
+          fb.textContent = initial;
+        }
+      });
+
+      document.getElementById('miniName').textContent = profile.name;
+      document.getElementById('miniHandle').textContent = profile.handle.startsWith('@') ? profile.handle : '@' + profile.handle;
+      document.getElementById('sideBoardContent').textContent = profile.boardNote || '';
+
+      // Stats
+      document.getElementById('statTotalPosts').textContent = items.length;
+      document.getElementById('statTotalFolders').textContent = folders.length;
+      document.getElementById('statTotalLiked').textContent = items.filter(i => i.liked).length;
+    }
+
+    function renderSidebarFolders() {
+      const container = document.getElementById('sidebarFolderList');
       const select = document.getElementById('itemFolder');
-      list.innerHTML = '';
+      container.innerHTML = '';
       select.innerHTML = '';
 
-      folders.forEach(f => {
-        const count = f.id === 'all' ? items.length : items.filter(i => i.folder === f.id).length;
-        const li = document.createElement('li');
-        li.className = `folder-item ${activeFolder === f.id ? 'active' : ''}`;
-        li.innerHTML = `
-          <span class="folder-left"><span>${f.icon}</span> <span>${f.name}</span></span>
-          <span class="folder-count">${count}</span>
-        `;
-        li.onclick = () => {
-          activeFolder = f.id;
-          document.getElementById('currentFolderTitle').textContent = `${f.icon} ${f.name}`;
-          document.getElementById('sidebar').classList.remove('open');
-          renderFolders();
-          renderItems();
-        };
-        list.appendChild(li);
+      if (folders.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = 'umum';
+        opt.textContent = '📁 Umum';
+        select.appendChild(opt);
+      }
 
-        if (!f.system) {
-          const opt = document.createElement('option');
-          opt.value = f.id;
-          opt.textContent = `${f.icon} ${f.name}`;
-          select.appendChild(opt);
-        }
+      folders.forEach(f => {
+        const count = items.filter(i => i.folder === f.id).length;
+        const div = document.createElement('div');
+        div.className = `folder-nav-item ${activeView === f.id ? 'active' : ''}`;
+        div.innerHTML = `
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(f.icon)} ${escapeHtml(f.name)} <span style="font-size:12px; color:var(--text-muted);">(${count})</span></span>
+          <button class="folder-del-btn" title="Hapus folder">🗑️</button>
+        `;
+        div.onclick = (e) => {
+          if (e.target.closest('.folder-del-btn')) {
+            e.stopPropagation();
+            deleteFolder(f.id);
+            return;
+          }
+          switchView(f.id);
+        };
+        container.appendChild(div);
+
+        const opt = document.createElement('option');
+        opt.value = f.id;
+        opt.textContent = `${f.icon} ${f.name}`;
+        select.appendChild(opt);
       });
     }
 
-    // --- Render Archive Cards ---
-    function renderItems() {
-      const grid = document.getElementById('archiveGrid');
-      const filtered = items.filter(item => {
-        const matchFolder = activeFolder === 'all' || item.folder === activeFolder;
-        const matchType = activeType === 'all' || item.type === activeType;
+    function deleteFolder(folderId) {
+      const target = folders.find(f => f.id === folderId);
+      if (!target) return;
+      if (!confirm(`Hapus folder "${target.name}"? Arsip di dalamnya tetap aman di linimasa utama.`)) return;
+      folders = folders.filter(f => f.id !== folderId);
+      const fallback = folders[0]?.id || 'umum';
+      items = items.map(i => i.folder === folderId ? { ...i, folder: fallback } : i);
+      saveAll();
+      if (activeView === folderId) switchView('profile');
+      else {
+        renderSidebarFolders();
+        renderProfile();
+      }
+    }
+
+    document.getElementById('btnAddFolder').onclick = () => {
+      const name = prompt('Nama folder / daftar baru:');
+      if (!name || !name.trim()) return;
+      const icon = prompt('Ikon emoji:', '📁') || '📁';
+      folders.push({ id: 'folder-' + Date.now(), name: name.trim(), icon: icon.trim() });
+      saveAll();
+      renderSidebarFolders();
+      renderProfile();
+    };
+
+    function switchView(viewId) {
+      activeView = viewId;
+      document.getElementById('navProfileFeed').classList.toggle('active', viewId === 'profile');
+      document.getElementById('navBookmarks').classList.toggle('active', viewId === 'favorites');
+
+      const profileSection = document.getElementById('profileHeaderSection');
+      const backBtn = document.getElementById('btnBackAll');
+
+      if (viewId === 'profile') {
+        profileSection.style.display = 'block';
+        backBtn.style.display = 'none';
+        document.getElementById('topHeaderTitle').textContent = profile.name;
+        document.getElementById('topHeaderSub').textContent = `${items.length} Arsip`;
+      } else if (viewId === 'favorites') {
+        profileSection.style.display = 'none';
+        backBtn.style.display = 'inline-block';
+        document.getElementById('topHeaderTitle').textContent = 'Favorit';
+        document.getElementById('topHeaderSub').textContent = profile.handle;
+      } else {
+        profileSection.style.display = 'none';
+        backBtn.style.display = 'inline-block';
+        const f = folders.find(x => x.id === viewId);
+        document.getElementById('topHeaderTitle').textContent = f ? `${f.icon} ${f.name}` : 'Folder';
+        document.getElementById('topHeaderSub').textContent = profile.handle;
+      }
+
+      renderSidebarFolders();
+      renderTimeline();
+    }
+
+    function formatRelativeTime(iso) {
+      const diff = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+      if (diff < 60) return 'Baru saja';
+      if (diff < 3600) return `${Math.floor(diff / 60)}m`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}j`;
+      return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+    }
+
+    function renderTrendingTags() {
+      const tagCounts = {};
+      items.forEach(item => {
+        (item.tags || []).forEach(t => {
+          tagCounts[t] = (tagCounts[t] || 0) + 1;
+        });
+      });
+
+      const list = document.getElementById('trendingTagsList');
+      const entries = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      if (entries.length === 0) {
+        list.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">Belum ada tagar. Tambahkan tagar saat menyimpan arsip.</div>`;
+        return;
+      }
+
+      list.innerHTML = '';
+      entries.forEach(([tag, count]) => {
+        const div = document.createElement('div');
+        div.className = 'trend-item';
+        div.innerHTML = `
+          <div class="trend-tag">#${escapeHtml(tag)}</div>
+          <div class="trend-count">${count} arsip</div>
+        `;
+        div.onclick = () => {
+          document.getElementById('searchInput').value = tag;
+          searchQuery = tag;
+          renderTimeline();
+        };
+        list.appendChild(div);
+      });
+    }
+
+    function renderTimeline() {
+      const feed = document.getElementById('timelineFeed');
+      let filtered = items.filter(item => {
+        const matchView =
+          activeView === 'profile' ? true :
+          activeView === 'favorites' ? item.liked :
+          item.folder === activeView;
+        const matchTab = activeTab === 'all' || item.type === activeTab;
         const q = searchQuery.toLowerCase();
         const matchSearch = !q ||
           item.title.toLowerCase().includes(q) ||
-          (item.desc && item.desc.toLowerCase().includes(q)) ||
+          (item.content && item.content.toLowerCase().includes(q)) ||
           (item.tags && item.tags.some(t => t.toLowerCase().includes(q)));
-        return matchFolder && matchType && matchSearch;
+        return matchView && matchTab && matchSearch;
       });
 
-      document.getElementById('archiveStats').textContent = `${filtered.length} item ditampilkan`;
+      // Pinned items selalu di atas
+      filtered.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 
       if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="empty-state">
-            <div style="font-size:32px; margin-bottom:8px;">📭</div>
-            <div style="font-weight:600; color:var(--text-main);">Belum ada arsip di sini</div>
-            <div style="font-size:13px; margin-top:4px;">Klik tombol "+ Tambah Arsip" untuk mengunggah file atau menyimpan link.</div>
+        feed.innerHTML = `
+          <div style="text-align:center; padding:48px 20px; color:var(--text-muted);">
+            <div style="font-size:32px; margin-bottom:8px;">🕊️</div>
+            <div style="font-weight:700; color:var(--text-main); font-size:16px;">Belum ada postingan arsip di sini</div>
+            <div style="font-size:13.5px; margin-top:4px;">Klik tombol "+ Posting Arsip" untuk mengunggah PDF, gambar, atau catatan.</div>
           </div>
         `;
         return;
       }
 
-      const typeBadgeMap = {
-        pdf: '📄 PDF',
-        image: '🖼️ Gambar',
-        link: '🔗 Link',
-        note: '📝 Catatan',
-        media: '🎬 Media'
-      };
+      const typeIconMap = { pdf: '📄', image: '🖼️', link: '🔗', note: '📝' };
+      const typeLabelMap = { pdf: 'Dokumen PDF', image: 'Gambar / Media', link: 'Tautan Web / GDrive', note: 'Catatan Teks' };
+      const initial = (profile.name || 'A').charAt(0).toUpperCase();
 
-      const sourceBadgeMap = {
-        local: 'Lokal',
-        url: 'Link',
-        note: 'Teks'
-      };
-
-      grid.innerHTML = '';
+      feed.innerHTML = '';
       filtered.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'card';
-        const dateStr = new Date(item.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-        const tagsHtml = (item.tags || []).map(t => `<span class="tag">#${t}</span>`).join('');
+        const folderObj = folders.find(f => f.id === item.folder);
+        const article = document.createElement('article');
+        article.className = 'tweet-card';
 
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <span class="badge-type">${typeBadgeMap[item.type] || '📁 File'}</span>
-              <span class="badge-source">${sourceBadgeMap[item.source] || 'Arsip'}</span>
+        const avatarHtml = profile.avatar
+          ? `<img src="${escapeHtml(profile.avatar)}" class="avatar-sm" />`
+          : `<div class="avatar-sm">${initial}</div>`;
+
+        const tagsHtml = (item.tags || []).map(t => `<span class="hashtag">#${escapeHtml(t)}</span>`).join(' ');
+
+        const attachmentHtml = item.source !== 'note' ? `
+          <div class="attachment-box">
+            <div class="attachment-info">
+              <div class="attachment-icon">${typeIconMap[item.type] || '📁'}</div>
+              <div style="min-width:0; flex:1;">
+                <div class="attachment-title">${escapeHtml(item.title)}</div>
+                <div class="attachment-sub">${typeLabelMap[item.type] || 'File'} • ${item.source === 'local' ? 'Tersimpan Lokal' : 'Tautan Eksternal'}</div>
+              </div>
             </div>
-            <div class="card-title">${escapeHtml(item.title)}</div>
-            ${item.desc ? `<div class="card-desc">${escapeHtml(item.desc)}</div>` : ''}
-            ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ''}
           </div>
-          <div class="card-footer">
-            <span>${dateStr}</span>
-            <div class="card-actions">
-              <button class="icon-btn btn-edit" title="Edit">✏️</button>
-              <button class="icon-btn btn-del" title="Hapus">🗑️</button>
+        ` : '';
+
+        article.innerHTML = `
+          ${avatarHtml}
+          <div class="tweet-main">
+            ${item.pinned ? `<div class="pinned-label">📌 Disematkan</div>` : ''}
+            <div class="tweet-header">
+              <div class="tweet-author-line">
+                <span class="tweet-name">${escapeHtml(profile.name)}</span>
+                <span class="verified-badge" style="font-size:14px;">✔</span>
+                <span class="tweet-meta">${escapeHtml(profile.handle)} · ${formatRelativeTime(item.createdAt)}</span>
+              </div>
+              ${folderObj ? `<span style="font-size:11.5px; color:var(--accent); background:rgba(29,155,240,0.1); padding:2px 8px; border-radius:99px; flex-shrink:0;">${escapeHtml(folderObj.icon)} ${escapeHtml(folderObj.name)}</span>` : ''}
+            </div>
+
+            <div class="tweet-text"><strong>${escapeHtml(item.title)}</strong>${item.content ? '\n' + escapeHtml(item.content) : ''}</div>
+            ${tagsHtml ? `<div class="tweet-tags">${tagsHtml}</div>` : ''}
+            ${attachmentHtml}
+
+            <div class="tweet-actions">
+              <button class="tweet-action-btn btn-open-doc" title="Buka Pratinjau">👁️ Buka</button>
+              <button class="tweet-action-btn btn-pin" title="Sematkan di Profil">${item.pinned ? '📌 Tersemat' : '📌 Sematkan'}</button>
+              <button class="tweet-action-btn btn-like ${item.liked ? 'liked' : ''}" title="Favorit">${item.liked ? '❤️ Favorit' : '🤍 Suka'}</button>
+              <button class="tweet-action-btn btn-edit" title="Edit">✏️</button>
+              <button class="tweet-action-btn del btn-del" title="Hapus">🗑️</button>
             </div>
           </div>
         `;
 
-        card.onclick = (e) => {
+        article.onclick = (e) => {
+          if (e.target.closest('.btn-like')) {
+            e.stopPropagation();
+            item.liked = !item.liked;
+            saveAll();
+            renderProfile();
+            renderTimeline();
+            return;
+          }
+          if (e.target.closest('.btn-pin')) {
+            e.stopPropagation();
+            item.pinned = !item.pinned;
+            saveAll();
+            renderTimeline();
+            return;
+          }
           if (e.target.closest('.btn-edit')) {
             e.stopPropagation();
             openEditModal(item);
@@ -1221,15 +1748,42 @@
           openViewer(item);
         };
 
-        grid.appendChild(card);
+        feed.appendChild(article);
       });
     }
 
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
+    // --- Quick Composer Post ---
+    document.getElementById('btnQuickPost').onclick = () => {
+      const raw = document.getElementById('quickNoteInput').value.trim();
+      if (!raw) return;
+      const isUrl = /^https?:\/\//i.test(raw);
+      const newItem = {
+        id: 'item-' + Date.now(),
+        title: isUrl ? raw : raw.split('\n')[0].slice(0, 60),
+        content: isUrl ? '' : raw,
+        folder: (activeView !== 'profile' && activeView !== 'favorites') ? activeView : (folders[0]?.id || 'umum'),
+        type: isUrl ? 'link' : 'note',
+        source: isUrl ? 'url' : 'note',
+        url: isUrl ? raw : '',
+        tags: [],
+        liked: false,
+        pinned: false,
+        createdAt: new Date().toISOString()
+      };
+      items.unshift(newItem);
+      document.getElementById('quickNoteInput').value = '';
+      saveAll();
+      renderProfile();
+      renderSidebarFolders();
+      renderTrendingTags();
+      renderTimeline();
+    };
 
-    // --- Convert Google Drive Link to Preview ---
+    document.getElementById('btnQuickPdf').onclick = () => openNewPostModal('local', 'pdf');
+    document.getElementById('btnQuickImg').onclick = () => openNewPostModal('local', 'image');
+    document.getElementById('btnQuickLink').onclick = () => openNewPostModal('url', 'link');
+
+    // --- Viewer ---
     function formatPreviewUrl(url) {
       if (!url) return '';
       const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
@@ -1239,34 +1793,31 @@
       return url;
     }
 
-    // --- Viewer Modal ---
     async function openViewer(item) {
       if (activeObjectUrl) {
         URL.revokeObjectURL(activeObjectUrl);
         activeObjectUrl = null;
       }
-
       const modal = document.getElementById('viewerModal');
       const body = document.getElementById('viewerBody');
       const extBtn = document.getElementById('viewerExternalBtn');
       const dlBtn = document.getElementById('viewerDownloadBtn');
 
       document.getElementById('viewerTitle').textContent = item.title;
-      document.getElementById('viewerMeta').textContent = item.desc || 'Azkia Space Archive';
+      document.getElementById('viewerMeta').textContent = `${profile.name} (${profile.handle}) · ${new Date(item.createdAt).toLocaleString('id-ID')}`;
       body.innerHTML = '';
       extBtn.style.display = 'none';
       dlBtn.style.display = 'none';
 
       if (item.source === 'note') {
-        body.innerHTML = `<div class="viewer-note">${escapeHtml(item.content || '')}</div>`;
+        body.innerHTML = `<div class="viewer-note">${escapeHtml(item.content || item.title)}</div>`;
       } else if (item.source === 'url') {
-        const previewUrl = formatPreviewUrl(item.url);
         extBtn.href = item.url;
-        extBtn.style.display = 'inline-flex';
+        extBtn.style.display = 'inline-block';
         if (item.type === 'image') {
-          body.innerHTML = `<img src="${item.url}" style="max-width:100%; border-radius:10px; margin:auto;" />`;
+          body.innerHTML = `<img src="${item.url}" style="max-width:100%; border-radius:12px; margin:auto;" />`;
         } else {
-          body.innerHTML = `<iframe class="viewer-frame" src="${previewUrl}"></iframe>`;
+          body.innerHTML = `<iframe class="viewer-frame" src="${formatPreviewUrl(item.url)}"></iframe>`;
         }
       } else if (item.source === 'local') {
         const record = await getFileFromDB(item.id);
@@ -1274,24 +1825,20 @@
           body.innerHTML = `<div class="viewer-note">File lokal tidak ditemukan di browser perangkat ini.</div>`;
         } else {
           activeObjectUrl = URL.createObjectURL(record.blob);
-          dlBtn.style.display = 'inline-flex';
+          dlBtn.style.display = 'inline-block';
           dlBtn.onclick = () => {
             const a = document.createElement('a');
             a.href = activeObjectUrl;
             a.download = record.name || item.title;
             a.click();
           };
-
           const mime = record.type || '';
           if (mime.startsWith('image/')) {
-            body.innerHTML = `<img src="${activeObjectUrl}" style="max-width:100%; max-height:70vh; object-fit:contain; border-radius:10px; margin:auto;" />`;
+            body.innerHTML = `<img src="${activeObjectUrl}" style="max-width:100%; max-height:72vh; object-fit:contain; border-radius:12px; margin:auto;" />`;
           } else if (mime.startsWith('audio/')) {
             body.innerHTML = `<audio controls src="${activeObjectUrl}" style="width:100%; margin:auto;"></audio>`;
           } else if (mime.startsWith('video/')) {
-            body.innerHTML = `<video controls src="${activeObjectUrl}" style="max-width:100%; max-height:70vh; border-radius:10px; margin:auto;"></video>`;
-          } else if (mime.startsWith('text/')) {
-            const text = await record.blob.text();
-            body.innerHTML = `<div class="viewer-note">${escapeHtml(text)}</div>`;
+            body.innerHTML = `<video controls src="${activeObjectUrl}" style="max-width:100%; max-height:72vh; border-radius:12px; margin:auto;"></video>`;
           } else {
             body.innerHTML = `<iframe class="viewer-frame" src="${activeObjectUrl}"></iframe>`;
           }
@@ -1301,85 +1848,73 @@
       modal.classList.add('open');
     }
 
-    // --- Add & Edit Logic ---
+    // --- Full Post Modal ---
     function switchSourceTab(source) {
       currentSourceTab = source;
-      document.querySelectorAll('.source-tab').forEach(t => {
-        t.classList.toggle('active', t.dataset.source === source);
-      });
+      document.querySelectorAll('.source-tab').forEach(t => t.classList.toggle('active', t.dataset.source === source));
       document.getElementById('panelLocal').style.display = source === 'local' ? 'block' : 'none';
       document.getElementById('panelUrl').style.display = source === 'url' ? 'block' : 'none';
-      document.getElementById('panelNote').style.display = source === 'note' ? 'block' : 'none';
-      if (source === 'note') document.getElementById('itemType').value = 'note';
-      if (source === 'url') document.getElementById('itemType').value = 'pdf';
     }
 
-    document.querySelectorAll('.source-tab').forEach(tab => {
-      tab.onclick = () => switchSourceTab(tab.dataset.source);
-    });
+    document.querySelectorAll('.source-tab').forEach(t => t.onclick = () => switchSourceTab(t.dataset.source));
 
-    function handleLocalFileSelect(file) {
-      if (!file) return;
-      selectedLocalFile = file;
-      document.getElementById('dropzoneText').textContent = `✅ Terpilih: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
-      if (!document.getElementById('itemTitle').value) {
-        document.getElementById('itemTitle').value = file.name.replace(/\.[^/.]+$/, '');
+    function openNewPostModal(source = 'local', defaultType = 'pdf') {
+      document.getElementById('archiveForm').reset();
+      document.getElementById('editItemId').value = '';
+      document.getElementById('postModalTitle').textContent = 'Posting Arsip Baru';
+      selectedLocalFile = null;
+      document.getElementById('dropzoneText').textContent = 'Klik atau tarik file ke sini (PDF, Gambar, Audio, Video)';
+      if (activeView !== 'profile' && activeView !== 'favorites') {
+        document.getElementById('itemFolder').value = activeView;
       }
-      if (file.type === 'application/pdf') document.getElementById('itemType').value = 'pdf';
-      else if (file.type.startsWith('image/')) document.getElementById('itemType').value = 'image';
-      else if (file.type.startsWith('audio/') || file.type.startsWith('video/')) document.getElementById('itemType').value = 'media';
-      else if (file.type.startsWith('text/')) document.getElementById('itemType').value = 'note';
+      switchSourceTab(source);
+      document.getElementById('itemType').value = defaultType;
+      document.getElementById('postModal').classList.add('open');
+    }
+
+    document.getElementById('btnOpenPostModal').onclick = () => openNewPostModal('local', 'pdf');
+    document.getElementById('mobAdd').onclick = () => openNewPostModal('local', 'pdf');
+
+    function openEditModal(item) {
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('postModalTitle').textContent = 'Edit Arsip';
+      document.getElementById('itemTitle').value = item.title;
+      document.getElementById('itemContent').value = item.content || '';
+      document.getElementById('itemFolder').value = item.folder;
+      document.getElementById('itemType').value = item.type;
+      document.getElementById('itemTags').value = (item.tags || []).join(', ');
+      switchSourceTab(item.source);
+      if (item.source === 'url') document.getElementById('itemUrl').value = item.url || '';
+      document.getElementById('postModal').classList.add('open');
     }
 
     const dropzone = document.getElementById('dropzone');
     const localInput = document.getElementById('localFileInput');
     dropzone.onclick = () => localInput.click();
-    localInput.onchange = (e) => handleLocalFileSelect(e.target.files[0]);
-    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('dragover'); };
-    dropzone.ondragleave = () => dropzone.classList.remove('dragover');
-    dropzone.ondrop = (e) => {
-      e.preventDefault();
-      dropzone.classList.remove('dragover');
-      handleLocalFileSelect(e.dataTransfer.files[0]);
+    localInput.onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      selectedLocalFile = f;
+      document.getElementById('dropzoneText').textContent = `✅ ${f.name} (${(f.size / (1024 * 1024)).toFixed(2)} MB)`;
+      if (!document.getElementById('itemTitle').value) {
+        document.getElementById('itemTitle').value = f.name.replace(/\.[^/.]+$/, '');
+      }
+      if (f.type.startsWith('image/')) document.getElementById('itemType').value = 'image';
+      else document.getElementById('itemType').value = 'pdf';
     };
-
-    document.getElementById('btnOpenAdd').onclick = () => {
-      document.getElementById('archiveForm').reset();
-      document.getElementById('editItemId').value = '';
-      document.getElementById('addModalTitle').textContent = 'Tambah ke Azkia Space';
-      selectedLocalFile = null;
-      document.getElementById('dropzoneText').textContent = 'Klik atau tarik file ke sini (PDF, Gambar, Audio, Video, Teks)';
-      if (activeFolder !== 'all') document.getElementById('itemFolder').value = activeFolder;
-      switchSourceTab('local');
-      document.getElementById('addModal').classList.add('open');
-    };
-
-    function openEditModal(item) {
-      document.getElementById('editItemId').value = item.id;
-      document.getElementById('addModalTitle').textContent = 'Edit Arsip';
-      document.getElementById('itemTitle').value = item.title;
-      document.getElementById('itemFolder').value = item.folder;
-      document.getElementById('itemType').value = item.type;
-      document.getElementById('itemDesc').value = item.desc || '';
-      document.getElementById('itemTags').value = (item.tags || []).join(', ');
-      switchSourceTab(item.source);
-      if (item.source === 'url') document.getElementById('itemUrl').value = item.url || '';
-      if (item.source === 'note') document.getElementById('itemNoteContent').value = item.content || '';
-      document.getElementById('addModal').classList.add('open');
-    }
 
     document.getElementById('archiveForm').onsubmit = async (e) => {
       e.preventDefault();
       const editId = document.getElementById('editItemId').value;
       const id = editId || 'item-' + Date.now();
       const title = document.getElementById('itemTitle').value.trim();
+      const content = document.getElementById('itemContent').value;
       const folder = document.getElementById('itemFolder').value;
       const type = document.getElementById('itemType').value;
-      const desc = document.getElementById('itemDesc').value.trim();
-      const tags = document.getElementById('itemTags').value.split(',').map(t => t.trim()).filter(Boolean);
+      const tags = document.getElementById('itemTags').value.split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean);
 
       if (currentSourceTab === 'local' && !editId && !selectedLocalFile) {
-        alert('Silakan pilih file lokal terlebih dahulu.');
+        alert('Pilih file lokal terlebih dahulu.');
         return;
       }
 
@@ -1387,171 +1922,211 @@
         await saveFileToDB(id, selectedLocalFile, selectedLocalFile.name, selectedLocalFile.type);
       }
 
-      const newItem = {
+      const existing = editId ? items.find(i => i.id === editId) : null;
+      const postObj = {
         id,
         title,
+        content,
         folder,
         type,
         source: currentSourceTab,
         url: currentSourceTab === 'url' ? document.getElementById('itemUrl').value.trim() : '',
-        content: currentSourceTab === 'note' ? document.getElementById('itemNoteContent').value : '',
-        desc,
         tags,
-        createdAt: editId ? (items.find(i => i.id === editId)?.createdAt || new Date().toISOString()) : new Date().toISOString()
+        liked: existing ? existing.liked : false,
+        pinned: existing ? existing.pinned : false,
+        createdAt: existing ? existing.createdAt : new Date().toISOString()
       };
 
-      if (editId) {
-        items = items.map(i => i.id === editId ? newItem : i);
-      } else {
-        items.unshift(newItem);
-      }
+      if (editId) items = items.map(i => i.id === editId ? postObj : i);
+      else items.unshift(postObj);
 
-      saveState();
-      renderFolders();
-      renderItems();
-      document.getElementById('addModal').classList.remove('open');
+      saveAll();
+      renderProfile();
+      renderSidebarFolders();
+      renderTrendingTags();
+      renderTimeline();
+      document.getElementById('postModal').classList.remove('open');
     };
 
     async function deleteItem(id) {
-      if (!confirm('Hapus arsip ini dari Azkia Space?')) return;
+      if (!confirm('Hapus postingan arsip ini?')) return;
       const target = items.find(i => i.id === id);
-      if (target && target.source === 'local') {
-        await deleteFileFromDB(id);
-      }
+      if (target && target.source === 'local') await deleteFileFromDB(id);
       items = items.filter(i => i.id !== id);
-      saveState();
-      renderFolders();
-      renderItems();
+      saveAll();
+      renderProfile();
+      renderSidebarFolders();
+      renderTrendingTags();
+      renderTimeline();
     }
 
-    // --- Add Folder ---
-    document.getElementById('btnAddFolder').onclick = () => {
-      const name = prompt('Nama folder baru:');
-      if (!name || !name.trim()) return;
-      const icon = prompt('Ikon emoji untuk folder ini (contoh: 📁, 🎓, 💡):', '📁') || '📁';
-      folders.push({ id: 'folder-' + Date.now(), name: name.trim(), icon: icon.trim() });
-      saveState();
-      renderFolders();
+    // --- Edit Profile Modal ---
+    document.getElementById('btnEditProfile').onclick = () => {
+      document.getElementById('inpName').value = profile.name;
+      document.getElementById('inpHandle').value = profile.handle;
+      document.getElementById('inpBio').value = profile.bio || '';
+      document.getElementById('inpLocation').value = profile.location || '';
+      document.getElementById('inpLink').value = profile.link || '';
+      document.getElementById('inpBannerUrl').value = (profile.banner && !profile.banner.startsWith('data:')) ? profile.banner : '';
+      document.getElementById('inpAvatarUrl').value = (profile.avatar && !profile.avatar.startsWith('data:')) ? profile.avatar : '';
+      document.getElementById('editProfileModal').classList.add('open');
     };
 
-    // --- Search & Type Filter ---
+    document.getElementById('btnUploadBanner').onclick = () => document.getElementById('bannerFileInput').click();
+    document.getElementById('bannerFileInput').onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { profile.banner = r.result; renderProfile(); };
+      r.readAsDataURL(f);
+    };
+    document.getElementById('btnResetBanner').onclick = () => { profile.banner = ''; renderProfile(); };
+
+    document.getElementById('btnUploadAvatar').onclick = () => document.getElementById('avatarFileInput').click();
+    document.getElementById('avatarFileInput').onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { profile.avatar = r.result; renderProfile(); renderTimeline(); };
+      r.readAsDataURL(f);
+    };
+    document.getElementById('btnResetAvatar').onclick = () => { profile.avatar = ''; renderProfile(); renderTimeline(); };
+
+    document.getElementById('profileForm').onsubmit = (e) => {
+      e.preventDefault();
+      profile.name = document.getElementById('inpName').value.trim();
+      const rawHandle = document.getElementById('inpHandle').value.trim();
+      profile.handle = rawHandle.startsWith('@') ? rawHandle : '@' + rawHandle;
+      profile.bio = document.getElementById('inpBio').value;
+      profile.location = document.getElementById('inpLocation').value.trim();
+      profile.link = document.getElementById('inpLink').value.trim();
+      const bUrl = document.getElementById('inpBannerUrl').value.trim();
+      const aUrl = document.getElementById('inpAvatarUrl').value.trim();
+      if (bUrl) profile.banner = bUrl;
+      if (aUrl) profile.avatar = aUrl;
+      saveAll();
+      renderProfile();
+      renderTimeline();
+      if (activeView === 'profile') document.getElementById('topHeaderTitle').textContent = profile.name;
+      document.getElementById('editProfileModal').classList.remove('open');
+    };
+
+    document.getElementById('btnEditBoard').onclick = () => {
+      const updated = prompt('Edit Catatan Papan di samping kanan:', profile.boardNote || '');
+      if (updated === null) return;
+      profile.boardNote = updated;
+      saveAll();
+      renderProfile();
+    };
+
+    // --- Navigation, Tabs & Search ---
+    document.getElementById('navProfileFeed').onclick = () => switchView('profile');
+    document.getElementById('btnLogoHome').onclick = () => switchView('profile');
+    document.getElementById('btnMiniProfile').onclick = () => switchView('profile');
+    document.getElementById('btnBackAll').onclick = () => switchView('profile');
+    document.getElementById('navBookmarks').onclick = () => switchView('favorites');
+    document.getElementById('mobHome').onclick = () => switchView('profile');
+    document.getElementById('mobFav').onclick = () => switchView('favorites');
+
+    document.getElementById('mobFolder').onclick = () => {
+      if (folders.length === 0) return alert('Belum ada folder.');
+      const names = folders.map((f, idx) => `${idx + 1}. ${f.name}`).join('\n');
+      const pick = prompt(`Pilih nomor folder (atau 0 untuk Beranda):\n0. Beranda\n${names}`);
+      if (pick === '0') switchView('profile');
+      else if (pick && folders[Number(pick) - 1]) switchView(folders[Number(pick) - 1].id);
+    };
+
+    document.querySelectorAll('.feed-tab').forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll('.feed-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeTab = tab.dataset.tab;
+        renderTimeline();
+      };
+    });
+
     document.getElementById('searchInput').oninput = (e) => {
       searchQuery = e.target.value;
-      renderItems();
+      renderTimeline();
     };
 
-    document.querySelectorAll('.filter-pill').forEach(pill => {
-      pill.onclick = () => {
-        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        activeType = pill.dataset.type;
-        renderItems();
-      };
-    });
+    // --- Theme Controls ---
+    const openThemeModal = () => document.getElementById('themeModal').classList.add('open');
+    document.getElementById('navThemeSide').onclick = openThemeModal;
+    document.getElementById('btnHeaderTheme').onclick = openThemeModal;
+    document.getElementById('mobTheme').onclick = openThemeModal;
 
-    // --- Theme Customizer Events ---
-    document.getElementById('btnOpenTheme').onclick = () => {
-      document.getElementById('wallpaperUrlInput').value = theme.wallpaper.startsWith('data:') ? '' : theme.wallpaper;
-      document.getElementById('themeModal').classList.add('open');
-    };
-
-    document.getElementById('btnLightMode').onclick = () => { theme.dark = false; theme.bg = '#f8fafc'; applyTheme(); };
-    document.getElementById('btnDarkMode').onclick = () => { theme.dark = true; theme.bg = '#0b1120'; applyTheme(); };
+    document.getElementById('modeDefault').onclick = () => { theme.mode = 'default'; applyTheme(); };
+    document.getElementById('modeDim').onclick = () => { theme.mode = 'dim'; applyTheme(); };
+    document.getElementById('modeLightsOut').onclick = () => { theme.mode = 'dark'; applyTheme(); };
 
     document.querySelectorAll('[data-accent]').forEach(btn => {
-      btn.onclick = () => { theme.accent = btn.dataset.accent; applyTheme(); };
+      btn.onclick = () => { theme.accent = btn.dataset.accent; applyTheme(); renderProfile(); };
     });
-    document.getElementById('accentPicker').oninput = (e) => { theme.accent = e.target.value; applyTheme(); };
+    document.getElementById('accentPicker').oninput = (e) => { theme.accent = e.target.value; applyTheme(); renderProfile(); };
 
-    document.querySelectorAll('[data-bg]').forEach(btn => {
-      btn.onclick = () => {
-        theme.bg = btn.dataset.bg;
-        theme.dark = (theme.bg === '#0b1120');
-        applyTheme();
-      };
-    });
-    document.getElementById('bgPicker').oninput = (e) => { theme.bg = e.target.value; applyTheme(); };
-
-    document.getElementById('wallpaperUrlInput').onchange = (e) => {
-      theme.wallpaper = e.target.value.trim();
-      applyTheme();
-    };
-
+    document.getElementById('wallpaperUrlInput').onchange = (e) => { theme.wallpaper = e.target.value.trim(); applyTheme(); };
     document.getElementById('btnUploadWallpaper').onclick = () => document.getElementById('wallpaperFileInput').click();
     document.getElementById('wallpaperFileInput').onchange = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        theme.wallpaper = reader.result;
-        applyTheme();
-      };
-      reader.readAsDataURL(file);
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { theme.wallpaper = r.result; applyTheme(); };
+      r.readAsDataURL(f);
     };
+    document.getElementById('btnRemoveWallpaper').onclick = () => { theme.wallpaper = ''; applyTheme(); };
+    document.getElementById('blurRange').oninput = (e) => { theme.blur = e.target.value; applyTheme(); };
 
-    document.getElementById('btnRemoveWallpaper').onclick = () => {
-      theme.wallpaper = '';
-      document.getElementById('wallpaperUrlInput').value = '';
-      applyTheme();
-    };
-
-    document.getElementById('blurRange').oninput = (e) => {
-      theme.blur = e.target.value;
-      applyTheme();
-    };
-
-    // --- Export / Import JSON ---
+    // --- Export / Import ---
     document.getElementById('btnExport').onclick = () => {
-      const payload = { app: 'Azkia Space', exportedAt: new Date().toISOString(), folders, items, theme };
+      const payload = { app: 'Azkia Space Twitter Edition', profile, folders, items, theme };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `azkia-space-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `azkia-space-x-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     };
 
     document.getElementById('btnImport').onclick = () => document.getElementById('importFileInput').click();
     document.getElementById('importFileInput').onchange = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
         try {
-          const data = JSON.parse(reader.result);
+          const data = JSON.parse(r.result);
+          if (data.profile) profile = data.profile;
           if (data.folders) folders = data.folders;
           if (data.items) items = data.items;
           if (data.theme) theme = data.theme;
-          saveState();
+          saveAll();
           applyTheme();
-          renderFolders();
-          renderItems();
+          renderProfile();
+          switchView('profile');
+          renderTrendingTags();
           alert('Data Azkia Space berhasil dipulihkan!');
         } catch {
-          alert('Format file JSON tidak valid.');
+          alert('File JSON tidak valid.');
         }
       };
-      reader.readAsText(file);
+      r.readAsText(f);
     };
 
-    // --- Modal Close & Mobile Menu ---
+    // --- Modal Close ---
     document.querySelectorAll('[data-close]').forEach(btn => {
       btn.onclick = () => document.getElementById(btn.dataset.close).classList.remove('open');
     });
-
     document.querySelectorAll('.modal-backdrop').forEach(bg => {
       bg.onclick = (e) => { if (e.target === bg) bg.classList.remove('open'); };
     });
 
-    document.getElementById('btnMobileMenu').onclick = () => {
-      document.getElementById('sidebar').classList.toggle('open');
-    };
-
-    // Init
+    // --- Init ---
     applyTheme();
-    renderFolders();
-    renderItems();
+    renderProfile();
+    renderTrendingTags();
+    switchView('profile');
     updateStorageInfo();
   </script>
 </body>
