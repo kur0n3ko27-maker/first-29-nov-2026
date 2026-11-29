@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azkia (@azkiaspace) / Arsip Pribadi</title>
+  <title>Azkia (@fictpiece) / Arsip Pribadi</title>
   <style>
     :root {
       --accent: #1d9bf0;
@@ -518,53 +518,128 @@
       font-size: 14px;
     }
 
-    .tweet-media-img {
-      width: 100%;
-      max-height: 400px;
-      object-fit: contain;
-      background: rgba(125, 125, 125, 0.06);
-      border-radius: 14px;
+    /* Twitter-style Multi-Image Grid (1 to 4 photos) */
+    .media-grid {
+      display: grid;
+      gap: 3px;
+      border-radius: 16px;
+      overflow: hidden;
       border: 1px solid var(--border-color);
       margin-bottom: 10px;
+      background: rgba(125, 125, 125, 0.08);
+    }
+
+    .media-grid.count-1 {
+      grid-template-columns: 1fr;
+    }
+
+    .media-grid.count-1 img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: contain;
       display: block;
+    }
+
+    .media-grid.count-2 {
+      grid-template-columns: 1fr 1fr;
+      height: 260px;
+    }
+
+    .media-grid.count-3 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 140px 140px;
+    }
+
+    .media-grid.count-3 img:first-child {
+      grid-row: span 2;
+    }
+
+    .media-grid.count-4 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 145px 145px;
+    }
+
+    .media-grid.count-2 img,
+    .media-grid.count-3 img,
+    .media-grid.count-4 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    /* Multi-Document Attachment List */
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .attachment-box {
       border: 1px solid var(--border-color);
       border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 10px;
       background: rgba(125, 125, 125, 0.04);
+      transition: border-color 0.15s ease;
+    }
+
+    .attachment-box:hover {
+      border-color: var(--accent);
     }
 
     .attachment-info {
-      padding: 12px 14px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
     .attachment-icon {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: rgba(29, 155, 240, 0.14);
       color: var(--accent);
       display: grid;
       place-items: center;
-      font-size: 20px;
+      font-size: 18px;
       flex-shrink: 0;
     }
 
     .attachment-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .attachment-sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-muted);
       margin-top: 2px;
+    }
+
+    /* Selected File Chips in Modal */
+    .selected-files-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .selected-file-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(125, 125, 125, 0.08);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
     }
 
     .tweet-actions {
@@ -700,7 +775,7 @@
     }
 
     .modal.modal-lg {
-      max-width: 900px;
+      max-width: 920px;
       height: 88vh;
       display: flex;
       flex-direction: column;
@@ -771,9 +846,33 @@
     .dropzone {
       border: 2px dashed var(--border-color);
       border-radius: 14px;
-      padding: 22px 16px;
+      padding: 20px 16px;
       text-align: center;
       cursor: pointer;
+    }
+
+    .viewer-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .viewer-tab-btn {
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .viewer-tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
     .viewer-body {
@@ -787,7 +886,7 @@
     .viewer-frame {
       width: 100%;
       height: 100%;
-      min-height: 450px;
+      min-height: 430px;
       border: none;
       border-radius: 10px;
       background: #fff;
@@ -961,8 +1060,8 @@
           <textarea class="composer-input" id="quickNoteInput" placeholder="Tulis catatan cepat atau tempel link untuk diarsipkan..."></textarea>
           <div class="composer-footer">
             <div>
-              <button type="button" class="tool-icon-btn" id="btnQuickPdf" title="Upload PDF">📄</button>
-              <button type="button" class="tool-icon-btn" id="btnQuickImg" title="Upload Gambar">🖼️</button>
+              <button type="button" class="tool-icon-btn" id="btnQuickPdf" title="Upload hingga 4 PDF / Dokumen">📄</button>
+              <button type="button" class="tool-icon-btn" id="btnQuickImg" title="Upload hingga 4 Gambar">🖼️</button>
               <button type="button" class="tool-icon-btn" id="btnQuickLink" title="Simpan Link">🔗</button>
             </div>
             <button type="button" class="btn-post-sm" id="btnQuickPost">Arsipkan</button>
@@ -1058,29 +1157,30 @@
     </div>
   </div>
 
-  <!-- Modal Posting Arsip -->
+  <!-- Modal Posting Arsip (Maksimal 4 File) -->
   <div class="modal-backdrop" id="postModal">
     <div class="modal">
       <div class="modal-header">
-        <h2 id="postModalTitle" style="font-size:18px; font-weight:800;">Arsip Baru</h2>
+        <h2 id="postModalTitle" style="font-size:18px; font-weight:800;">Arsip Baru (Maks. 4 File)</h2>
         <button class="close-modal" data-close="postModal">✕</button>
       </div>
 
       <form id="archiveForm">
         <input type="hidden" id="editItemId" />
         <div class="source-tabs">
-          <div class="source-tab active" data-source="local">📁 File Lokal</div>
+          <div class="source-tab active" data-source="local">📁 File Lokal (Maks 4)</div>
           <div class="source-tab" data-source="url">🔗 Link / GDrive</div>
           <div class="source-tab" data-source="note">📝 Catatan</div>
         </div>
 
         <div id="panelLocal" class="form-group">
           <div class="dropzone" id="dropzone">
-            <div style="font-size:24px; margin-bottom:4px;">📄</div>
-            <div id="dropzoneText" style="font-size:13.5px; font-weight:600;">Klik atau tarik file ke sini (PDF, Gambar, Audio, Video)</div>
-            <input type="file" id="localFileInput" hidden />
+            <div style="font-size:24px; margin-bottom:4px;">📂</div>
+            <div id="dropzoneText" style="font-size:13.5px; font-weight:600;">Klik atau tarik hingga 4 file ke sini (PDF, Gambar, Audio, Video)</div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">Bisa pilih beberapa file sekaligus atau tambah bertahap (maks. 4)</div>
+            <input type="file" id="localFileInput" multiple hidden />
           </div>
-          <img id="localImgPreview" style="display:none; max-height:180px; border-radius:10px; margin:10px auto 0; border:1px solid var(--border-color);" />
+          <div class="selected-files-list" id="selectedFilesList"></div>
         </div>
 
         <div id="panelUrl" class="form-group" style="display:none;">
@@ -1141,6 +1241,7 @@
           <button class="close-modal" data-close="viewerModal">✕</button>
         </div>
       </div>
+      <div id="viewerSwitcher" class="viewer-switcher" style="display:none;"></div>
       <div class="viewer-body" id="viewerBody"></div>
     </div>
   </div>
@@ -1216,40 +1317,39 @@
       });
     }
 
-    async function saveFileToDB(id, fileBlob, fileName, fileType) {
+    async function saveFileToDB(fileId, fileBlob, fileName, fileType) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put({ id, blob: fileBlob, name: fileName, type: fileType });
+        tx.objectStore(STORE_NAME).put({ id: fileId, blob: fileBlob, name: fileName, type: fileType });
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
     }
 
-    async function getFileFromDB(id) {
+    async function getFileFromDB(fileId) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, 'readonly');
-        const req = tx.objectStore(STORE_NAME).get(id);
+        const req = tx.objectStore(STORE_NAME).get(fileId);
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
     }
 
-    async function deleteFileFromDB(id) {
+    async function deleteFileFromDB(fileId) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(id);
+        tx.objectStore(STORE_NAME).delete(fileId);
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
     }
 
-    function isImageFile(file) {
-      if (!file) return false;
-      if (file.type && file.type.startsWith('image/')) return true;
-      return /\.(jpg|jpeg|png|gif|webp|bmp|svg|avif)$/i.test(file.name || '');
+    function isImageNameOrType(name, type) {
+      if (type && type.startsWith('image/')) return true;
+      return /\.(jpg|jpeg|png|gif|webp|bmp|svg|avif)$/i.test(name || '');
     }
 
     function compressImageFile(file, maxWidth = 1200, quality = 0.78) {
@@ -1300,10 +1400,11 @@
       {
         id: 'welcome-tw-1',
         title: 'Selamat datang di Azkia Space!',
-        content: 'Foto maupun PDF yang diunggah sekarang langsung tampil rapi di linimasa!',
+        content: 'Sekarang setiap postingan bisa memuat hingga 4 file sekaligus (baik 4 foto kolase ala Twitter maupun 4 dokumen PDF sekaligus)!',
         folder: 'referensi',
         type: 'note',
         source: 'note',
+        files: [],
         tags: ['azkiaspace', 'panduan'],
         liked: true,
         pinned: true,
@@ -1322,8 +1423,8 @@
     let activeTab = 'all';
     let searchQuery = '';
     let currentSourceTab = 'local';
-    let selectedLocalFile = null;
-    let activeObjectUrl = null;
+    let selectedLocalFiles = []; // Array maksimal 4 file
+    let activeObjectUrls = [];
     const feedBlobCache = {};
 
     function saveAll() {
@@ -1331,8 +1432,8 @@
         localStorage.setItem('azkia_tw_profile', JSON.stringify(profile));
         localStorage.setItem('azkia_tw_folders', JSON.stringify(folders));
         localStorage.setItem('azkia_tw_items', JSON.stringify(items));
-      } catch (err) {
-        alert('Memori profil penuh. Gunakan gambar profil/wallpaper dengan ukuran lebih kecil.');
+      } catch {
+        alert('Memori profil penuh. Gunakan gambar profil/wallpaper yang lebih kecil.');
       }
       updateStorageInfo();
     }
@@ -1539,6 +1640,15 @@
       });
     }
 
+    // Normalisasi daftar file agar kompatibel dengan postingan lama (1 file) maupun baru (sampai 4 file)
+    function getItemFiles(item) {
+      if (Array.isArray(item.files) && item.files.length > 0) return item.files;
+      if (item.source === 'local') {
+        return [{ fileId: item.id, name: item.title, type: item.type === 'image' ? 'image/jpeg' : 'application/pdf' }];
+      }
+      return [];
+    }
+
     async function renderTimeline() {
       const feed = document.getElementById('timelineFeed');
       let filtered = items.filter(item => {
@@ -1556,11 +1666,9 @@
         return;
       }
 
-      const typeIconMap = { pdf: '📄', image: '🖼️', link: '🔗', note: '📝' };
-      const typeLabelMap = { pdf: 'Dokumen PDF', image: 'Gambar / Media', link: 'Tautan Web / GDrive', note: 'Catatan Teks' };
       const initial = (profile.name || 'A').charAt(0).toUpperCase();
-
       feed.innerHTML = '';
+
       for (const item of filtered) {
         const folderObj = folders.find(f => f.id === item.folder);
         const article = document.createElement('article');
@@ -1572,36 +1680,75 @@
 
         const tagsHtml = (item.tags || []).map(t => `<span class="hashtag">#${escapeHtml(t)}</span>`).join(' ');
 
-        let mediaHtml = '';
-        let rec = null;
-        if (item.source === 'local') {
-          rec = await getFileFromDB(item.id);
-          if (rec && rec.blob && !feedBlobCache[item.id]) {
-            feedBlobCache[item.id] = URL.createObjectURL(rec.blob);
-          }
-        }
+        let mediaGridHtml = '';
+        let docListHtml = '';
 
-        const isImgItem = item.type === 'image' || (rec && rec.type && rec.type.startsWith('image/')) || /\.(jpg|jpeg|png|gif|webp|bmp|svg)$/i.test(rec?.name || item.url || '');
-
-        if (isImgItem) {
-          if (item.source === 'url' && item.url) {
-            mediaHtml = `<img src="${escapeHtml(item.url)}" class="tweet-media-img" alt="${escapeHtml(item.title)}" />`;
-          } else if (item.source === 'local' && feedBlobCache[item.id]) {
-            mediaHtml = `<img src="${feedBlobCache[item.id]}" class="tweet-media-img" alt="${escapeHtml(item.title)}" />`;
-          }
-        }
-
-        const attachmentHtml = (!mediaHtml && item.source !== 'note') ? `
-          <div class="attachment-box">
-            <div class="attachment-info">
-              <div class="attachment-icon">${typeIconMap[item.type] || '📁'}</div>
-              <div style="min-width:0; flex:1;">
-                <div class="attachment-title">${escapeHtml(item.title)}</div>
-                <div class="attachment-sub">${typeLabelMap[item.type] || 'File'} • ${item.source === 'local' ? 'Tersimpan Lokal' : 'Tautan Eksternal'}</div>
+        if (item.source === 'url' && item.url) {
+          if (item.type === 'image') {
+            mediaGridHtml = `<div class="media-grid count-1"><img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" /></div>`;
+          } else {
+            docListHtml = `
+              <div class="doc-list">
+                <div class="attachment-box">
+                  <div class="attachment-info">
+                    <div class="attachment-icon">🔗</div>
+                    <div style="min-width:0; flex:1;">
+                      <div class="attachment-title">${escapeHtml(item.title)}</div>
+                      <div class="attachment-sub">Tautan Web / Google Drive</div>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        ` : '';
+            `;
+          }
+        } else if (item.source === 'local') {
+          const itemFiles = getItemFiles(item);
+          const imageUrls = [];
+          const docCards = [];
+
+          for (let idx = 0; idx < itemFiles.length; idx++) {
+            const fMeta = itemFiles[idx];
+            if (!feedBlobCache[fMeta.fileId]) {
+              const rec = await getFileFromDB(fMeta.fileId);
+              if (rec && rec.blob) {
+                feedBlobCache[fMeta.fileId] = { url: URL.createObjectURL(rec.blob), name: rec.name || fMeta.name, type: rec.type || fMeta.type };
+              }
+            }
+            const cached = feedBlobCache[fMeta.fileId];
+            const isImg = isImageNameOrType(fMeta.name, fMeta.type || cached?.type);
+
+            if (isImg && cached) {
+              imageUrls.push({ url: cached.url, idx });
+            } else {
+              docCards.push({
+                idx,
+                name: cached?.name || fMeta.name || item.title,
+                sub: `${(fMeta.type || 'Dokumen').toUpperCase()} • File ${idx + 1}`
+              });
+            }
+          }
+
+          if (imageUrls.length > 0) {
+            const countClass = `count-${Math.min(4, imageUrls.length)}`;
+            mediaGridHtml = `<div class="media-grid ${countClass}">` +
+              imageUrls.slice(0, 4).map(imgObj => `<img src="${imgObj.url}" data-file-idx="${imgObj.idx}" alt="Foto" />`).join('') +
+              `</div>`;
+          }
+
+          if (docCards.length > 0) {
+            docListHtml = `<div class="doc-list">` + docCards.map(d => `
+              <div class="attachment-box" data-file-idx="${d.idx}">
+                <div class="attachment-info">
+                  <div class="attachment-icon">📄</div>
+                  <div style="min-width:0; flex:1;">
+                    <div class="attachment-title">${escapeHtml(d.name)}</div>
+                    <div class="attachment-sub">${escapeHtml(d.sub)}</div>
+                  </div>
+                </div>
+              </div>
+            `).join('') + `</div>`;
+          }
+        }
 
         article.innerHTML = `
           ${avatarHtml}
@@ -1618,8 +1765,8 @@
 
             <div class="tweet-text"><strong>${escapeHtml(item.title)}</strong>${item.content ? '\n' + escapeHtml(item.content) : ''}</div>
             ${tagsHtml ? `<div class="tweet-tags">${tagsHtml}</div>` : ''}
-            ${mediaHtml}
-            ${attachmentHtml}
+            ${mediaGridHtml}
+            ${docListHtml}
 
             <div class="tweet-actions">
               <button class="tweet-action-btn">👁️ Buka</button>
@@ -1636,7 +1783,10 @@
           if (e.target.closest('.btn-pin')) { e.stopPropagation(); item.pinned = !item.pinned; saveAll(); renderTimeline(); return; }
           if (e.target.closest('.btn-edit')) { e.stopPropagation(); openEditModal(item); return; }
           if (e.target.closest('.btn-del')) { e.stopPropagation(); deleteItem(item.id); return; }
-          openViewer(item);
+
+          const clickedFileEl = e.target.closest('[data-file-idx]');
+          const startIdx = clickedFileEl ? Number(clickedFileEl.dataset.fileIdx) : 0;
+          openViewer(item, startIdx);
         };
 
         feed.appendChild(article);
@@ -1657,6 +1807,7 @@
         type: isImgUrl ? 'image' : (isUrl ? 'link' : 'note'),
         source: isUrl ? 'url' : 'note',
         url: isUrl ? raw : '',
+        files: [],
         tags: [],
         liked: false,
         pinned: false,
@@ -1670,25 +1821,68 @@
     document.getElementById('btnQuickImg').onclick = () => openNewPostModal('local', 'image');
     document.getElementById('btnQuickLink').onclick = () => openNewPostModal('url', 'link');
 
-    // --- Viewer ---
+    // --- Viewer (dengan switcher jika ada hingga 4 file) ---
     function formatPreviewUrl(url) {
       if (!url) return '';
       const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
       return (driveMatch && driveMatch[1]) ? `https://drive.google.com/file/d/${driveMatch[1]}/preview` : url;
     }
 
-    async function openViewer(item) {
-      if (activeObjectUrl) { URL.revokeObjectURL(activeObjectUrl); activeObjectUrl = null; }
+    function clearActiveObjectUrls() {
+      activeObjectUrls.forEach(u => URL.revokeObjectURL(u));
+      activeObjectUrls = [];
+    }
+
+    async function renderSingleLocalFileInViewer(fMeta, itemTitle) {
+      const body = document.getElementById('viewerBody');
+      const dlBtn = document.getElementById('viewerDownloadBtn');
+      body.innerHTML = '';
+
+      const record = await getFileFromDB(fMeta.fileId);
+      if (!record || !record.blob) {
+        body.innerHTML = `<div class="viewer-note">File lokal tidak ditemukan di perangkat ini.</div>`;
+        dlBtn.style.display = 'none';
+        return;
+      }
+
+      const objUrl = URL.createObjectURL(record.blob);
+      activeObjectUrls.push(objUrl);
+
+      dlBtn.style.display = 'inline-block';
+      dlBtn.onclick = () => {
+        const a = document.createElement('a');
+        a.href = objUrl;
+        a.download = record.name || fMeta.name || itemTitle;
+        a.click();
+      };
+
+      const mime = record.type || fMeta.type || '';
+      if (isImageNameOrType(record.name || fMeta.name, mime)) {
+        body.innerHTML = `<img src="${objUrl}" style="max-width:100%; max-height:70vh; object-fit:contain; border-radius:12px; margin:auto;" />`;
+      } else if (mime.startsWith('audio/')) {
+        body.innerHTML = `<audio controls src="${objUrl}" style="width:100%; margin:auto;"></audio>`;
+      } else if (mime.startsWith('video/')) {
+        body.innerHTML = `<video controls src="${objUrl}" style="max-width:100%; max-height:70vh; border-radius:12px; margin:auto;"></video>`;
+      } else {
+        body.innerHTML = `<iframe class="viewer-frame" src="${objUrl}"></iframe>`;
+      }
+    }
+
+    async function openViewer(item, initialIdx = 0) {
+      clearActiveObjectUrls();
       const modal = document.getElementById('viewerModal');
       const body = document.getElementById('viewerBody');
       const extBtn = document.getElementById('viewerExternalBtn');
       const dlBtn = document.getElementById('viewerDownloadBtn');
+      const switcher = document.getElementById('viewerSwitcher');
 
       document.getElementById('viewerTitle').textContent = item.title;
       document.getElementById('viewerMeta').textContent = `${profile.name} (${profile.handle}) · ${new Date(item.createdAt).toLocaleString('id-ID')}`;
       body.innerHTML = '';
       extBtn.style.display = 'none';
       dlBtn.style.display = 'none';
+      switcher.style.display = 'none';
+      switcher.innerHTML = '';
 
       if (item.source === 'note') {
         body.innerHTML = `<div class="viewer-note">${escapeHtml(item.content || item.title)}</div>`;
@@ -1701,34 +1895,33 @@
           body.innerHTML = `<iframe class="viewer-frame" src="${formatPreviewUrl(item.url)}"></iframe>`;
         }
       } else if (item.source === 'local') {
-        const record = await getFileFromDB(item.id);
-        if (!record || !record.blob) {
-          body.innerHTML = `<div class="viewer-note">File lokal tidak ditemukan di perangkat ini.</div>`;
+        const files = getItemFiles(item);
+        if (files.length === 0) {
+          body.innerHTML = `<div class="viewer-note">Tidak ada file terlampir.</div>`;
         } else {
-          activeObjectUrl = URL.createObjectURL(record.blob);
-          dlBtn.style.display = 'inline-block';
-          dlBtn.onclick = () => {
-            const a = document.createElement('a');
-            a.href = activeObjectUrl;
-            a.download = record.name || item.title;
-            a.click();
-          };
-          const mime = record.type || '';
-          if (mime.startsWith('image/') || item.type === 'image' || /\.(jpg|jpeg|png|gif|webp)$/i.test(record.name || '')) {
-            body.innerHTML = `<img src="${activeObjectUrl}" style="max-width:100%; max-height:72vh; object-fit:contain; border-radius:12px; margin:auto;" />`;
-          } else if (mime.startsWith('audio/')) {
-            body.innerHTML = `<audio controls src="${activeObjectUrl}" style="width:100%; margin:auto;"></audio>`;
-          } else if (mime.startsWith('video/')) {
-            body.innerHTML = `<video controls src="${activeObjectUrl}" style="max-width:100%; max-height:72vh; border-radius:12px; margin:auto;"></video>`;
-          } else {
-            body.innerHTML = `<iframe class="viewer-frame" src="${activeObjectUrl}"></iframe>`;
+          if (files.length > 1) {
+            switcher.style.display = 'flex';
+            files.forEach((f, idx) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = `viewer-tab-btn ${idx === initialIdx ? 'active' : ''}`;
+              btn.textContent = `${idx + 1}. ${f.name.slice(0, 24)}`;
+              btn.onclick = () => {
+                switcher.querySelectorAll('.viewer-tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderSingleLocalFileInViewer(f, item.title);
+              };
+              switcher.appendChild(btn);
+            });
           }
+          await renderSingleLocalFileInViewer(files[initialIdx] || files[0], item.title);
         }
       }
+
       modal.classList.add('open');
     }
 
-    // --- Post & Edit Modal ---
+    // --- Post & Edit Modal (Support up to 4 files) ---
     function switchSourceTab(source) {
       currentSourceTab = source;
       document.querySelectorAll('.source-tab').forEach(t => t.classList.toggle('active', t.dataset.source === source));
@@ -1738,13 +1931,37 @@
 
     document.querySelectorAll('.source-tab').forEach(t => t.onclick = () => switchSourceTab(t.dataset.source));
 
+    function renderSelectedFilesUI() {
+      const list = document.getElementById('selectedFilesList');
+      list.innerHTML = '';
+      selectedLocalFiles.forEach((file, index) => {
+        const isImg = isImageNameOrType(file.name, file.type);
+        const row = document.createElement('div');
+        row.className = 'selected-file-chip';
+        row.innerHTML = `
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+            ${isImg ? '🖼️' : '📄'} <strong>${index + 1}.</strong> ${escapeHtml(file.name)} (${(file.size / 1024).toFixed(0)} KB)
+          </span>
+          <button type="button" style="background:none; border:none; color:#f4212e; cursor:pointer; font-weight:700;" title="Hapus file ini">✕</button>
+        `;
+        row.querySelector('button').onclick = () => {
+          selectedLocalFiles.splice(index, 1);
+          renderSelectedFilesUI();
+        };
+        list.appendChild(row);
+      });
+
+      document.getElementById('dropzoneText').textContent = selectedLocalFiles.length > 0
+        ? `Terpilih ${selectedLocalFiles.length}/4 file (Klik untuk tambah lagi)`
+        : 'Klik atau tarik hingga 4 file ke sini (PDF, Gambar, Audio, Video)';
+    }
+
     function openNewPostModal(source = 'local', defaultType = 'pdf') {
       document.getElementById('archiveForm').reset();
       document.getElementById('editItemId').value = '';
-      document.getElementById('postModalTitle').textContent = 'Posting Arsip Baru';
-      selectedLocalFile = null;
-      document.getElementById('localImgPreview').style.display = 'none';
-      document.getElementById('dropzoneText').textContent = 'Klik atau tarik file ke sini (PDF, Gambar, Audio, Video)';
+      document.getElementById('postModalTitle').textContent = 'Posting Arsip Baru (Maks. 4 File)';
+      selectedLocalFiles = [];
+      renderSelectedFilesUI();
       if (activeView !== 'profile' && activeView !== 'favorites') document.getElementById('itemFolder').value = activeView;
       switchSourceTab(source);
       document.getElementById('itemType').value = defaultType;
@@ -1763,7 +1980,8 @@
       document.getElementById('itemFolder').value = item.folder;
       document.getElementById('itemType').value = item.type;
       document.getElementById('itemTags').value = (item.tags || []).join(', ');
-      document.getElementById('localImgPreview').style.display = 'none';
+      selectedLocalFiles = [];
+      renderSelectedFilesUI();
       switchSourceTab(item.source);
       if (item.source === 'url') document.getElementById('itemUrl').value = item.url || '';
       document.getElementById('postModal').classList.add('open');
@@ -1773,21 +1991,23 @@
     const localInput = document.getElementById('localFileInput');
     dropzone.onclick = () => localInput.click();
     localInput.onchange = (e) => {
-      const f = e.target.files[0];
-      if (!f) return;
-      selectedLocalFile = f;
-      document.getElementById('dropzoneText').textContent = `✅ ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
-      if (!document.getElementById('itemTitle').value) document.getElementById('itemTitle').value = f.name.replace(/\.[^/.]+$/, '');
+      const incoming = Array.from(e.target.files || []);
+      if (incoming.length === 0) return;
 
-      const previewEl = document.getElementById('localImgPreview');
-      if (isImageFile(f)) {
-        document.getElementById('itemType').value = 'image';
-        previewEl.src = URL.createObjectURL(f);
-        previewEl.style.display = 'block';
-      } else {
-        document.getElementById('itemType').value = 'pdf';
-        previewEl.style.display = 'none';
+      const combined = [...selectedLocalFiles, ...incoming];
+      if (combined.length > 4) {
+        alert('Maksimal 4 file dalam satu postingan. Hanya 4 file pertama yang diambil.');
       }
+      selectedLocalFiles = combined.slice(0, 4);
+      localInput.value = '';
+
+      if (!document.getElementById('itemTitle').value && selectedLocalFiles[0]) {
+        document.getElementById('itemTitle').value = selectedLocalFiles[0].name.replace(/\.[^/.]+$/, '');
+      }
+
+      const hasImg = selectedLocalFiles.some(f => isImageNameOrType(f.name, f.type));
+      document.getElementById('itemType').value = hasImg ? 'image' : 'pdf';
+      renderSelectedFilesUI();
     };
 
     document.getElementById('archiveForm').onsubmit = async (e) => {
@@ -1800,21 +2020,48 @@
       let type = document.getElementById('itemType').value;
       const tags = document.getElementById('itemTags').value.split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean);
 
-      if (currentSourceTab === 'local' && !editId && !selectedLocalFile) return alert('Pilih file lokal terlebih dahulu.');
+      const existing = editId ? items.find(i => i.id === editId) : null;
+      let savedFilesMeta = existing ? getItemFiles(existing) : [];
 
-      if (currentSourceTab === 'local' && selectedLocalFile) {
-        if (isImageFile(selectedLocalFile)) type = 'image';
-        const mimeType = selectedLocalFile.type || (type === 'image' ? 'image/jpeg' : 'application/pdf');
-        await saveFileToDB(id, selectedLocalFile, selectedLocalFile.name, mimeType);
-        if (feedBlobCache[id]) URL.revokeObjectURL(feedBlobCache[id]);
-        feedBlobCache[id] = URL.createObjectURL(selectedLocalFile);
+      if (currentSourceTab === 'local') {
+        if (!editId && selectedLocalFiles.length === 0) {
+          return alert('Pilih minimal 1 file lokal (maksimal 4 file).');
+        }
+
+        if (selectedLocalFiles.length > 0) {
+          // Hapus file lama jika sedang mengedit dan mengganti file
+          if (existing) {
+            for (const oldF of getItemFiles(existing)) {
+              await deleteFileFromDB(oldF.fileId);
+              if (feedBlobCache[oldF.fileId]) {
+                URL.revokeObjectURL(feedBlobCache[oldF.fileId].url);
+                delete feedBlobCache[oldF.fileId];
+              }
+            }
+          }
+
+          savedFilesMeta = [];
+          for (let i = 0; i < selectedLocalFiles.length; i++) {
+            const f = selectedLocalFiles[i];
+            const fId = `${id}-f${i}`;
+            const isImg = isImageNameOrType(f.name, f.type);
+            const mime = f.type || (isImg ? 'image/jpeg' : 'application/pdf');
+            await saveFileToDB(fId, f, f.name, mime);
+            feedBlobCache[fId] = { url: URL.createObjectURL(f), name: f.name, type: mime };
+            savedFilesMeta.push({ fileId: fId, name: f.name, type: mime });
+          }
+
+          if (savedFilesMeta.some(m => isImageNameOrType(m.name, m.type))) {
+            type = 'image';
+          }
+        }
       }
 
-      const existing = editId ? items.find(i => i.id === editId) : null;
       const postObj = {
         id, title, content, folder, type,
         source: currentSourceTab,
         url: currentSourceTab === 'url' ? document.getElementById('itemUrl').value.trim() : '',
+        files: currentSourceTab === 'local' ? savedFilesMeta : [],
         tags,
         liked: existing ? existing.liked : false,
         pinned: existing ? existing.pinned : false,
@@ -1831,8 +2078,15 @@
     async function deleteItem(id) {
       if (!confirm('Hapus postingan arsip ini?')) return;
       const target = items.find(i => i.id === id);
-      if (target && target.source === 'local') await deleteFileFromDB(id);
-      if (feedBlobCache[id]) { URL.revokeObjectURL(feedBlobCache[id]); delete feedBlobCache[id]; }
+      if (target && target.source === 'local') {
+        for (const f of getItemFiles(target)) {
+          await deleteFileFromDB(f.fileId);
+          if (feedBlobCache[f.fileId]) {
+            URL.revokeObjectURL(feedBlobCache[f.fileId].url);
+            delete feedBlobCache[f.fileId];
+          }
+        }
+      }
       items = items.filter(i => i.id !== id);
       saveAll(); renderProfile(); renderSidebarFolders(); renderTrendingTags(); renderTimeline();
     }
